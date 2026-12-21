@@ -244,6 +244,41 @@ main,footer{position:relative;z-index:1}
 .roster th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
 .roster td strong{color:var(--accent2)}
 @media(max-width:860px){.tools-grid,.charts,.tools-grid-2{grid-template-columns:1fr}.fc-inputs{grid-template-columns:repeat(2,1fr)}}
+
+/* Capacity Plan Generator */
+.cap-tool{grid-column:1/-1;margin-top:18px}
+.cap-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}
+.cap-inputs .field label{margin-bottom:5px}
+.cap-shrink{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;border:1px solid var(--line);
+  border-radius:16px;padding:16px;background:var(--panel)}
+.cap-shrink h4{grid-column:1/-1;margin:0;font-size:.98rem}
+.cap-shrink p{grid-column:1/-1;margin:-6px 0 0;color:var(--muted);font-size:.84rem}
+.cap-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cap-btn{cursor:pointer;border:0;border-radius:999px;padding:14px 26px;font:inherit;font-weight:850;
+  background:linear-gradient(92deg,#0284c7,#059669);color:#fff;box-shadow:0 12px 28px rgba(2,132,199,.32);
+  transition:transform .15s}
+.cap-btn:hover{transform:translateY(-2px)}
+.cap-btn.secondary{background:var(--panel);color:var(--text);border:1px solid var(--accent);box-shadow:none}
+.cap-status{color:var(--muted);font-size:.9rem;font-weight:700}
+.cap-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cap-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));text-align:center}
+.cap-card strong{display:block;font-size:2rem;line-height:1.05;
+  background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cap-card span{color:var(--muted);font-size:.86rem;font-weight:700;display:block;margin-top:6px}
+.cap-table-wrap{overflow:auto;max-height:430px;border:1px solid var(--line);border-radius:16px}
+.cap-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+.cap-table th,.cap-table td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.cap-table th:first-child,.cap-table td:first-child{text-align:left}
+.cap-table thead th{position:sticky;top:0;background:var(--bg2);color:var(--muted);
+  font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;z-index:1}
+.cap-table tr.peak td{background:rgba(245,158,11,.16);font-weight:850}
+.cap-table tr.peak td:first-child::after{content:" ⭐ peak";color:#f59e0b;font-size:.8rem}
+.cap-table tfoot td{font-weight:850;border-top:2px solid var(--accent)}
+.cap-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.cap-two h4{margin:0 0 10px}
+@media(max-width:860px){.cap-inputs,.cap-shrink,.cap-summary{grid-template-columns:repeat(2,1fr)}.cap-two{grid-template-columns:1fr}}
+@media(max-width:480px){.cap-inputs,.cap-shrink,.cap-summary{grid-template-columns:1fr}.cap-btn{width:100%}}
+
 /* Scroll reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:none}
@@ -475,6 +510,66 @@ View GitHub</a>
 </div>
 </article>
 </div>
+
+
+<article class="card tool cap-tool" id="capacityTool">
+<h3>📋 Capacity Plan Generator — full plan in one click</h3>
+<div class="formula">Method: 30-min interval demand curve → Erlang C agents per interval for your service-level target (occupancy cap applied) → shrinkage added → weekly-off cover for total headcount. Estimate for planning/showcase — validate against your real arrival pattern before rostering.</div>
+<div class="cap-inputs">
+<div class="field"><label for="cpVolume">Forecast volume / day</label><input type="number" id="cpVolume" value="2400" min="10" max="100000" step="10"></div>
+<div class="field"><label for="cpAht">AHT (seconds)</label><input type="number" id="cpAht" value="300" min="30" max="1800" step="10"></div>
+<div class="field"><label for="cpStart">Operations start (hour, 0–23)</label><input type="number" id="cpStart" value="8" min="0" max="23" step="1"></div>
+<div class="field"><label for="cpHours">Hours of operation / day</label><input type="number" id="cpHours" value="12" min="1" max="24" step="1"></div>
+<div class="field"><label for="cpSl">Target service level %</label><input type="number" id="cpSl" value="80" min="50" max="99" step="1"></div>
+<div class="field"><label for="cpAnswer">Answer time (seconds)</label><input type="number" id="cpAnswer" value="20" min="5" max="300" step="5"></div>
+<div class="field"><label for="cpOcc">Occupancy target % (cap)</label><input type="number" id="cpOcc" value="85" min="50" max="100" step="1"></div>
+<div class="field"><label for="cpShift">Shift length (hours)</label><input type="number" id="cpShift" value="9" min="4" max="12" step="0.5"></div>
+<div class="field"><label for="cpOpDays">Operation days / week</label><input type="number" id="cpOpDays" value="7" min="1" max="7" step="1"></div>
+<div class="field"><label for="cpWorkDays">Agent working days / week</label><input type="number" id="cpWorkDays" value="5" min="1" max="7" step="1"></div>
+</div>
+<div class="cap-shrink">
+<h4>Shrinkage % — planned vs unplanned</h4>
+<p>Same breakdown as the shrinkage calculator above. Total shrinkage is added on top of required agents.</p>
+<div class="field"><label for="cpShInPlanned">🏢 In-office planned %</label><span class="hint">Training, coaching, meetings, breaks</span><input type="number" id="cpShInPlanned" value="5" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShInUnplanned">🏢 In-office unplanned %</label><span class="hint">Downtime, late login, early logout</span><input type="number" id="cpShInUnplanned" value="3" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShOutPlanned">🏠 Out-of-office planned %</label><span class="hint">Planned leaves, weekly off*, holidays</span><input type="number" id="cpShOutPlanned" value="8" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShOutUnplanned">🏠 Out-of-office unplanned %</label><span class="hint">Sick leave, absenteeism</span><input type="number" id="cpShOutUnplanned" value="4" min="0" max="60" step="0.5"></div>
+</div>
+<div class="cap-actions">
+<button class="cap-btn" id="cpGenerate" type="button">⚡ Generate Capacity Plan</button>
+<button class="cap-btn secondary" id="cpDownload" type="button">⬇️ Download Excel Plan</button>
+<span class="cap-status" id="cpStatus" role="status"></span>
+</div>
+<div class="cap-summary" aria-label="Capacity plan summary">
+<div class="cap-card"><strong id="cpPeakReq">—</strong><span>Peak agents required (productive)</span></div>
+<div class="cap-card"><strong id="cpPeakSched">—</strong><span>Peak roster scheduled (with shrinkage)</span></div>
+<div class="cap-card"><strong id="cpFte">—</strong><span>Required FTE (hours-based)</span></div>
+<div class="cap-card"><strong id="cpHeadcount">—</strong><span>Total headcount (weekly-off cover)</span></div>
+</div>
+<div>
+<h4 style="margin:0 0 8px">Interval demand curve — required agents per 30 minutes</h4>
+<svg id="cpChart" viewBox="0 0 720 220" width="100%" height="220" role="img" aria-label="Bar chart of required agents per 30 minute interval, peak interval highlighted"></svg>
+</div>
+<div class="cap-two">
+<div>
+<h4>Interval plan (30-min)</h4>
+<div class="cap-table-wrap"><table class="cap-table" aria-label="Interval-wise capacity plan">
+<thead><tr><th>Interval</th><th>Volume</th><th>% of day</th><th>Required</th><th>Scheduled</th><th>Occupancy</th></tr></thead>
+<tbody id="cpIntervalBody"></tbody>
+<tfoot id="cpIntervalFoot"></tfoot>
+</table></div>
+</div>
+<div>
+<h4>Weekly plan</h4>
+<div class="cap-table-wrap"><table class="cap-table" style="min-width:480px" aria-label="Weekly capacity plan">
+<thead><tr><th>Day</th><th>Volume</th><th>Peak required</th><th>Peak scheduled</th></tr></thead>
+<tbody id="cpWeeklyBody"></tbody>
+<tfoot id="cpWeeklyFoot"></tfoot>
+</table></div>
+<p style="color:var(--muted);font-size:.86rem">Weekly pattern assumption: Mon busiest, weekend lighter (Mon 1.08× … Sun 0.62× of a typical day). *Weekly-off cover is also applied separately in total headcount — if your out-of-office planned % already includes weekly offs, lower it to avoid double-counting.</p>
+</div>
+</div>
+</article>
 
 <div class="charts">
 <article class="card chart-card tilt">
@@ -960,7 +1055,300 @@ Message me on LinkedIn</a>
     }).join("");
   });
 
-  /* ---------- Charts animate on scroll ---------- */
+  
+  /* ---------- Capacity Plan Generator ---------- */
+  function intervalWeights(count){
+    /* Smooth intraday demand curve: ramp-up, late-morning peak, afternoon shoulder, taper. */
+    var w=[],i,x;
+    for(i=0;i<count;i++){
+      x=count===1?0.5:i/(count-1);
+      var peak=Math.exp(-Math.pow(x-0.38,2)/(2*0.16*0.16));
+      var shoulder=0.45*Math.exp(-Math.pow(x-0.72,2)/(2*0.14*0.14));
+      w.push(0.32+peak+shoulder);
+    }
+    var sum=w.reduce(function(a,b){return a+b;},0);
+    return w.map(function(v){return v/sum;});
+  }
+  var WEEK_FACTORS=[1.08,1.05,1.02,1.00,0.95,0.72,0.62];
+  var WEEK_DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  function capacityPlan(inp){
+    var volume=Math.max(0,+inp.volume||0), aht=Math.max(1,+inp.aht||300);
+    var startHour=Math.min(23,Math.max(0,Math.floor(+inp.startHour||0)));
+    var hours=Math.min(24,Math.max(1,Math.round(+inp.hours||12)));
+    var sl=Math.min(0.99,Math.max(0.5,(+inp.sl||80)/100));
+    var answer=Math.max(1,+inp.answer||20);
+    var occCap=Math.min(1,Math.max(0.3,(+inp.occTarget||85)/100));
+    var shrinkParts=[inp.shInPlanned,inp.shInUnplanned,inp.shOutPlanned,inp.shOutUnplanned]
+      .map(function(v){return Math.max(0,+v||0);});
+    var shrinkPct=shrinkParts.reduce(function(a,b){return a+b;},0);
+    var opDays=Math.min(7,Math.max(1,Math.round(+inp.opDays||7)));
+    var workDays=Math.min(7,Math.max(1,Math.round(+inp.workDays||5)));
+    var shift=Math.max(1,+inp.shift||9);
+    var count=hours*2, weights=intervalWeights(count), intervals=[], i;
+    for(i=0;i<count;i++){
+      var vol=volume*weights[i], callsPerHour=vol*2, traffic=callsPerHour*aht/3600;
+      var erlang=vol>0?agentsNeeded(callsPerHour,aht,sl,answer).agents:0;
+      var occAgents=vol>0?Math.ceil(traffic/occCap):0;
+      var required=Math.max(erlang,occAgents,vol>0?1:0);
+      var scheduled=shrinkPct<100?Math.ceil(required/(1-shrinkPct/100)):0;
+      var startMin=startHour*60+i*30;
+      intervals.push({
+        index:i,startMin:startMin,endMin:startMin+30,
+        label:fmtClock(startMin)+" – "+fmtClock(startMin+30),
+        volume:vol,pctOfDay:weights[i]*100,callsPerHour:callsPerHour,traffic:traffic,
+        required:required,scheduled:scheduled,
+        occupancy:required>0?traffic/required*100:0
+      });
+    }
+    var peak=intervals.reduce(function(a,b){return b.required>a.required?b:a;},intervals[0]);
+    var agentHours=intervals.reduce(function(a,b){return a+b.required*0.5;},0);
+    var weekly=weekPlan(volume,aht,sl,answer,occCap,shrinkPct,peak);
+    var weeklyAgentHours=agentHours*WEEK_FACTORS.slice(0,opDays).reduce(function(a,b){return a+b;},0);
+    var productiveHoursPerFte=shift*workDays*(shrinkPct<100?(1-shrinkPct/100):0);
+    var fte=productiveHoursPerFte>0?weeklyAgentHours/productiveHoursPerFte:0;
+    var peakCover=Math.ceil(peak.scheduled*opDays/workDays);
+    var headcount=Math.max(Math.ceil(fte),peakCover);
+    return {
+      inputs:{volume:volume,aht:aht,startHour:startHour,hours:hours,sl:sl*100,answer:answer,
+        occTarget:occCap*100,shrinkParts:shrinkParts,shrinkPct:shrinkPct,
+        opDays:opDays,workDays:workDays,shift:shift},
+      intervals:intervals,peak:peak,agentHoursPerDay:agentHours,
+      weekly:weekly,weeklyAgentHours:weeklyAgentHours,fte:fte,
+      peakCover:peakCover,headcount:headcount
+    };
+  }
+  function weekPlan(volume,aht,sl,answer,occCap,shrinkPct,peak){
+    /* Scale peak requirement by day factor (Erlang re-run at scaled peak volume). */
+    return WEEK_DAYS.map(function(day,i){
+      var factor=WEEK_FACTORS[i], vol=volume*factor;
+      var peakCalls=peak.callsPerHour*factor, traffic=peakCalls*aht/3600;
+      var required=vol>0?Math.max(agentsNeeded(peakCalls,aht,sl,answer).agents,Math.ceil(traffic/occCap),1):0;
+      return {day:day,factor:factor,volume:vol,peakRequired:required,
+        peakScheduled:shrinkPct<100?Math.ceil(required/(1-shrinkPct/100)):0};
+    });
+  }
+  function fmtClock(mins){
+    mins=((mins%1440)+1440)%1440;
+    var h=Math.floor(mins/60),m=mins%60,ap=h>=12?"PM":"AM",h12=h%12;if(h12===0){h12=12;}
+    return h12+":"+(m<10?"0":"")+m+" "+ap;
+  }
+  function xmlEsc(v){
+    return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function xlCell(value,style,formula,type){
+    var attrs="";
+    if(style){attrs+=' ss:StyleID="'+style+'"';}
+    if(formula){attrs+=' ss:Formula="'+xmlEsc(formula)+'"';}
+    var t=type||(typeof value==="number"?"Number":"String");
+    return "<Cell"+attrs+"><Data ss:Type=\""+t+"\">"+xmlEsc(value)+"</Data></Cell>";
+  }
+  function xlRow(cells,height){
+    return "<Row"+(height?' ss:Height="'+height+'"':"")+">"+cells.join("")+"</Row>";
+  }
+  function buildCapacityExcel(plan){
+    /* Excel 2003 SpreadsheetML (.xls): opens in Excel with sheets, colours and LIVE formulas.
+       Formulas use R1C1 notation as required by SpreadsheetML. */
+    var inp=plan.inputs, n=plan.intervals.length;
+    var styles=[
+      '<Style ss:ID="title"><Font ss:Bold="1" ss:Size="16" ss:Color="#FFFFFF"/><Interior ss:Color="#0B3B5E" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>',
+      '<Style ss:ID="subtitle"><Font ss:Italic="1" ss:Color="#47617D"/><Alignment ss:WrapText="1" ss:Vertical="Center"/></Style>',
+      '<Style ss:ID="head"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0284C7" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0B3B5E"/></Borders></Style>',
+      '<Style ss:ID="label"><Font ss:Bold="1"/><Interior ss:Color="#E8F1FB" ss:Pattern="Solid"/></Style>',
+      '<Style ss:ID="input"><Interior ss:Color="#FFF7D6" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9C26A"/></Borders></Style>',
+      '<Style ss:ID="result"><Font ss:Bold="1" ss:Size="12" ss:Color="#065F46"/><Interior ss:Color="#D9F5E7" ss:Pattern="Solid"/></Style>',
+      '<Style ss:ID="peak"><Font ss:Bold="1"/><Interior ss:Color="#FDE9C8" ss:Pattern="Solid"/></Style>',
+      '<Style ss:ID="total"><Font ss:Bold="1"/><Interior ss:Color="#E8F1FB" ss:Pattern="Solid"/><Borders><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0284C7"/></Borders></Style>',
+      '<Style ss:ID="num1"><NumberFormat ss:Format="0.0"/></Style>',
+      '<Style ss:ID="num2"><NumberFormat ss:Format="0.00"/></Style>',
+      '<Style ss:ID="pct1"><NumberFormat ss:Format="0.0&quot;%&quot;"/></Style>'
+    ].join("");
+    function sheet(name,widths,rows){
+      var cols=widths.map(function(w){return '<Column ss:Width="'+w+'"/>';}).join("");
+      return '<Worksheet ss:Name="'+xmlEsc(name)+'"><Table>'+cols+rows.join("")+"</Table>"+
+        '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><Print><ValidPrinterInfo/></Print></WorksheetOptions></Worksheet>';
+    }
+    /* Assumptions rows (row numbers matter for formulas):
+       1 title, 2 head, 3 volume, 4 AHT, 5 start, 6 hours, 7 SL, 8 answer, 9 occ cap,
+       10-13 shrinkage parts, 14 total shrinkage (formula), 15 op days, 16 work days, 17 shift */
+    var aRows=[
+      xlRow([xlCell("Capacity Plan — Assumptions & Inputs","title")],26),
+      xlRow([xlCell("Parameter","head"),xlCell("Value","head"),xlCell("Unit / note","head")],20),
+      xlRow([xlCell("Forecast volume (typical day)","label"),xlCell(inp.volume,"input"),xlCell("contacts / day — yellow cells are editable inputs")]),
+      xlRow([xlCell("AHT","label"),xlCell(inp.aht,"input"),xlCell("seconds")]),
+      xlRow([xlCell("Operations start hour","label"),xlCell(inp.startHour,"input"),xlCell("0–23")]),
+      xlRow([xlCell("Hours of operation","label"),xlCell(inp.hours,"input"),xlCell("hours / day")]),
+      xlRow([xlCell("Target service level","label"),xlCell(inp.sl,"input"),xlCell("% answered within answer time")]),
+      xlRow([xlCell("Answer time","label"),xlCell(inp.answer,"input"),xlCell("seconds")]),
+      xlRow([xlCell("Occupancy target (cap)","label"),xlCell(inp.occTarget,"input"),xlCell("%")]),
+      xlRow([xlCell("Shrinkage — in-office planned","label"),xlCell(inp.shrinkParts[0],"input"),xlCell("% (training, coaching, meetings, breaks)")]),
+      xlRow([xlCell("Shrinkage — in-office unplanned","label"),xlCell(inp.shrinkParts[1],"input"),xlCell("% (downtime, late login, early logout)")]),
+      xlRow([xlCell("Shrinkage — out-of-office planned","label"),xlCell(inp.shrinkParts[2],"input"),xlCell("% (planned leaves, holidays)")]),
+      xlRow([xlCell("Shrinkage — out-of-office unplanned","label"),xlCell(inp.shrinkParts[3],"input"),xlCell("% (sick leave, absenteeism)")]),
+      xlRow([xlCell("TOTAL shrinkage","label"),xlCell(Math.round(inp.shrinkPct*10)/10,"result","=SUM(R[-4]C:R[-1]C)"),xlCell("% — live formula, updates when inputs above change")]),
+      xlRow([xlCell("Operation days / week","label"),xlCell(inp.opDays,"input"),xlCell("days")]),
+      xlRow([xlCell("Agent working days / week","label"),xlCell(inp.workDays,"input"),xlCell("days")]),
+      xlRow([xlCell("Shift length","label"),xlCell(inp.shift,"input"),xlCell("hours")]),
+      xlRow([xlCell("Method","label"),xlCell("Erlang C per 30-min interval + occupancy cap; scheduled = required / (1 − shrinkage); headcount adds weekly-off cover. Planning estimate — validate against real arrival pattern.")])
+    ];
+    /* Interval rows: 1 title, 2 head, 3..n+2 data, n+3 totals.
+       Cols: A interval, B volume, C % day, D calls/hr, E traffic, F required, G scheduled(formula), H occupancy(formula) */
+    var iRows=[
+      xlRow([xlCell("Interval Plan — 30-minute staffing requirement","title")],26),
+      xlRow(["Interval","Volume","% of day","Calls / hour","Traffic (Erlangs)","Required agents","Scheduled (with shrinkage)","Occupancy %"]
+        .map(function(h){return xlCell(h,"head");}),30)
+    ];
+    plan.intervals.forEach(function(iv){
+      var st=iv===plan.peak?"peak":null;
+      iRows.push(xlRow([
+        xlCell(iv.label+(iv===plan.peak?"  ⭐ PEAK":""),st),
+        xlCell(Math.round(iv.volume*100)/100,st),
+        xlCell(Math.round(iv.pctOfDay*100)/100,"pct1"),
+        xlCell(Math.round(iv.callsPerHour*100)/100,"num1"),
+        xlCell(Math.round(iv.traffic*100)/100,"num2","=RC[-1]*Assumptions!R4C2/3600"),
+        xlCell(iv.required,st),
+        xlCell(iv.scheduled,st,"=ROUNDUP(RC[-1]/(1-Assumptions!R14C2/100),0)"),
+        xlCell(Math.round(iv.occupancy*10)/10,"pct1","=IF(RC[-2]=0,0,RC[-3]/RC[-2]*100)")
+      ]));
+    });
+    var lastData=n+2, totRow=n+3;
+    iRows.push(xlRow([
+      xlCell("TOTAL / AVERAGE","total"),
+      xlCell(Math.round(inp.volume),"total","=SUM(R3C:R"+lastData+"C)"),
+      xlCell(100,"pct1","=SUM(R3C:R"+lastData+"C)"),
+      xlCell("","total"),
+      xlCell("","total"),
+      xlCell(Math.round(plan.agentHoursPerDay*2),"total","=SUM(R3C:R"+lastData+"C)"),
+      xlCell("","total"),
+      xlCell("","total")
+    ]));
+    /* Weekly rows: 1 title, 2 head, 3..9 days, 10 total.
+       Cols: A day, B factor, C volume(formula), D peak required, E peak scheduled(formula) */
+    var wRows=[
+      xlRow([xlCell("Weekly Plan — volume pattern & peak staffing","title")],26),
+      xlRow(["Day","Pattern factor","Volume","Peak required agents","Peak scheduled (with shrinkage)"]
+        .map(function(h){return xlCell(h,"head");}),30)
+    ];
+    plan.weekly.forEach(function(d){
+      wRows.push(xlRow([
+        xlCell(d.day),xlCell(d.factor,"num2"),
+        xlCell(Math.round(d.volume),null,"=ROUND(Assumptions!R3C2*RC[-1],0)"),
+        xlCell(d.peakRequired),
+        xlCell(d.peakScheduled,null,"=ROUNDUP(RC[-1]/(1-Assumptions!R14C2/100),0)")
+      ]));
+    });
+    wRows.push(xlRow([
+      xlCell("WEEK TOTAL","total"),xlCell("","total"),
+      xlCell(Math.round(plan.weekly.reduce(function(a,b){return a+b.volume;},0)),"total","=SUM(R3C:R9C)"),
+      xlCell("","total"),xlCell("","total")
+    ]));
+    /* Summary with live cross-sheet formulas */
+    var sRows=[
+      xlRow([xlCell("Capacity Plan — Summary","title")],26),
+      xlRow([xlCell("Prepared with Rahul Singh Rawat's WFM Capacity Plan Generator — rahulrawat0.github.io","subtitle")],18),
+      xlRow([xlCell("Metric","head"),xlCell("Value","head"),xlCell("How it is calculated","head")],20),
+      xlRow([xlCell("Forecast volume (typical day)","label"),xlCell(inp.volume,null,"=Assumptions!R3C2"),xlCell("contacts / day")]),
+      xlRow([xlCell("Total shrinkage","label"),xlCell(Math.round(inp.shrinkPct*10)/10,"pct1","=Assumptions!R14C2"),xlCell("in-office + out-of-office, planned + unplanned")]),
+      xlRow([xlCell("Peak interval","label"),xlCell(plan.peak.label),xlCell("busiest 30 minutes")]),
+      xlRow([xlCell("Peak agents required (productive)","label"),xlCell(plan.peak.required,"result"),xlCell("Erlang C for service-level target + occupancy cap")]),
+      xlRow([xlCell("Peak roster scheduled (with shrinkage)","label"),xlCell(plan.peak.scheduled,"result","=ROUNDUP(R[-1]C/(1-Assumptions!R14C2/100),0)"),xlCell("live formula: required ÷ (1 − shrinkage)")]),
+      xlRow([xlCell("Required agent-hours / day","label"),xlCell(Math.round(plan.agentHoursPerDay*10)/10,"num1","='Interval Plan'!R"+totRow+"C6/2"),xlCell("sum of interval requirements × 0.5h")]),
+      xlRow([xlCell("Weekly volume","label"),xlCell(Math.round(plan.weekly.reduce(function(a,b){return a+b.volume;},0)),null,"='Weekly Plan'!R10C3"),xlCell("Mon–Sun pattern applied")]),
+      xlRow([xlCell("Required FTE (hours-based)","label"),xlCell(Math.round(plan.fte*10)/10,"result"),xlCell("weekly productive hours ÷ (shift × working days × (1 − shrinkage))")]),
+      xlRow([xlCell("Total headcount (weekly-off cover)","label"),xlCell(plan.headcount,"result","=MAX(ROUNDUP(R[-1]C,0),ROUNDUP(R[-4]C*Assumptions!R15C2/Assumptions!R16C2,0))"),xlCell("live formula: max(FTE, peak scheduled × operation days ÷ working days)")]),
+      xlRow([xlCell("Note","label"),xlCell("Yellow cells on the Assumptions sheet are inputs — change them and every formula cell (shrinkage, scheduled agents, occupancy, headcount) recalculates. Required-agent cells come from the Erlang C engine on the website; regenerate there after big input changes. Planning estimate, not a roster guarantee.")])
+    ];
+    return '<?xml version="1.0" encoding="UTF-8"?>\n'+
+      '<?mso-application progid="Excel.Sheet"?>\n'+
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" '+
+      'xmlns:o="urn:schemas-microsoft-com:office:office" '+
+      'xmlns:x="urn:schemas-microsoft-com:office:excel" '+
+      'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" '+
+      'xmlns:html="http://www.w3.org/TR/REC-html40">'+
+      "<Styles>"+styles+"</Styles>"+
+      sheet("Summary",[300,130,520],sRows)+
+      sheet("Interval Plan",[190,90,80,100,120,120,170,100],iRows)+
+      sheet("Weekly Plan",[140,110,110,150,200],wRows)+
+      sheet("Assumptions",[320,130,560],aRows)+
+      "</Workbook>";
+  }
+  window.__wfm.capacityPlan=capacityPlan;
+  window.__wfm.buildCapacityExcel=buildCapacityExcel;
+  window.__wfm.intervalWeights=intervalWeights;
+
+  var cpIds=["cpVolume","cpAht","cpStart","cpHours","cpSl","cpAnswer","cpOcc","cpShift","cpOpDays","cpWorkDays",
+             "cpShInPlanned","cpShInUnplanned","cpShOutPlanned","cpShOutUnplanned"];
+  var currentPlan=null;
+  function readCapacityInputs(){
+    return {volume:+bind("cpVolume").value,aht:+bind("cpAht").value,startHour:+bind("cpStart").value,
+      hours:+bind("cpHours").value,sl:+bind("cpSl").value,answer:+bind("cpAnswer").value,
+      occTarget:+bind("cpOcc").value,shift:+bind("cpShift").value,opDays:+bind("cpOpDays").value,
+      workDays:+bind("cpWorkDays").value,shInPlanned:+bind("cpShInPlanned").value,
+      shInUnplanned:+bind("cpShInUnplanned").value,shOutPlanned:+bind("cpShOutPlanned").value,
+      shOutUnplanned:+bind("cpShOutUnplanned").value};
+  }
+  function renderCapacityPlan(announce){
+    var plan=capacityPlan(readCapacityInputs());
+    currentPlan=plan;
+    bind("cpPeakReq").textContent=plan.peak.required;
+    bind("cpPeakSched").textContent=plan.peak.scheduled;
+    bind("cpFte").textContent=plan.fte.toFixed(1);
+    bind("cpHeadcount").textContent=plan.headcount;
+    bind("cpIntervalBody").innerHTML=plan.intervals.map(function(iv){
+      return '<tr'+(iv===plan.peak?' class="peak"':'')+'><td>'+iv.label+'</td><td>'+
+        Math.round(iv.volume).toLocaleString("en-IN")+'</td><td>'+iv.pctOfDay.toFixed(1)+'%</td><td><strong>'+
+        iv.required+'</strong></td><td>'+iv.scheduled+'</td><td>'+iv.occupancy.toFixed(1)+'%</td></tr>';
+    }).join("");
+    bind("cpIntervalFoot").innerHTML="<tr><td>Total / peak</td><td>"+
+      Math.round(plan.inputs.volume).toLocaleString("en-IN")+"</td><td>100%</td><td>"+
+      plan.peak.required+" peak</td><td>"+plan.peak.scheduled+" peak</td><td>—</td></tr>";
+    bind("cpWeeklyBody").innerHTML=plan.weekly.map(function(d){
+      return "<tr><td>"+d.day+"</td><td>"+Math.round(d.volume).toLocaleString("en-IN")+
+        "</td><td><strong>"+d.peakRequired+"</strong></td><td>"+d.peakScheduled+"</td></tr>";
+    }).join("");
+    bind("cpWeeklyFoot").innerHTML="<tr><td>Week total</td><td>"+
+      Math.round(plan.weekly.reduce(function(a,b){return a+b.volume;},0)).toLocaleString("en-IN")+
+      "</td><td>—</td><td>—</td></tr>";
+    /* Demand curve chart */
+    var max=Math.max.apply(null,plan.intervals.map(function(iv){return iv.required;}).concat([1]));
+    var bw=720/plan.intervals.length, svg="";
+    plan.intervals.forEach(function(iv,i){
+      var h=Math.max(3,iv.required/max*160), x=i*bw+2, y=185-h;
+      var fill=iv===plan.peak?"#f59e0b":"url(#cpGrad)";
+      svg+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(bw-4,2).toFixed(1)+
+        '" height="'+h.toFixed(1)+'" rx="4" fill="'+fill+'"><title>'+iv.label+": "+iv.required+" agents</title></rect>";
+      if(plan.intervals.length<=28||i%2===0){
+        svg+='<text x="'+(x+bw/2-2).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle" font-size="10" fill="currentColor">'+iv.required+'</text>';
+      }
+      if(i%4===0){
+        svg+='<text x="'+(x+bw/2-2).toFixed(1)+'" y="205" text-anchor="middle" font-size="10" fill="currentColor" opacity=".65">'+fmtClock(iv.startMin)+'</text>';
+      }
+    });
+    bind("cpChart").innerHTML='<defs><linearGradient id="cpGrad" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>'+svg;
+    if(announce){
+      bind("cpStatus").textContent="✅ Plan generated — peak "+plan.peak.required+" agents at "+plan.peak.label+
+        ", total headcount "+plan.headcount+".";
+    }
+    return plan;
+  }
+  if(bind("cpGenerate")){
+    cpIds.forEach(function(id){var el=bind(id);if(el){el.addEventListener("input",function(){renderCapacityPlan(false);});}});
+    bind("cpGenerate").addEventListener("click",function(){renderCapacityPlan(true);});
+    bind("cpDownload").addEventListener("click",function(){
+      var plan=currentPlan||renderCapacityPlan(false);
+      var xml=buildCapacityExcel(plan);
+      var blob=new Blob(["\ufeff"+xml],{type:"application/vnd.ms-excel;charset=utf-8"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download="capacity-plan-rahul-rawat.xls";
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url);},2000);
+      bind("cpStatus").textContent="⬇️ Excel plan download ho gaya — Summary, Interval Plan, Weekly Plan aur Assumptions sheets ke saath, live formulas ke saath.";
+    });
+    renderCapacityPlan(false);
+  }
+
+/* ---------- Charts animate on scroll ---------- */
   function animateCharts(){
     var C=2*Math.PI*78, parts=[3,0.9,2.2], total=6.1, offset=0;
     ["donutSeg1","donutSeg2","donutSeg3"].forEach(function(id,i){
