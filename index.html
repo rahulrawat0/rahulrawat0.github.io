@@ -322,6 +322,83 @@ main,footer{position:relative;z-index:1}
   .tab-btn{padding:10px 16px;font-size:.92rem}
   .otw{padding:30px 20px}
 }
+
+/* === Contrast hardening (21 Dec 2026) ===
+   Phone browsers with forced/auto dark mode repaint solid colours but leave
+   background-image gradients untouched, which turned these cards white with
+   pale text. Every card/tool surface below is therefore a SOLID colour with
+   explicit text colours per theme, at high specificity + !important so no
+   other rule in this sheet can override it. */
+html[data-theme="dark"] body .card,html[data-theme="dark"] body .metric{
+  background-color:#0c1e33!important;background-image:none!important;color:#eef5ff!important}
+html[data-theme="light"] body .card,html[data-theme="light"] body .metric{
+  background-color:#ffffff!important;background-image:none!important;color:#0c1c30!important}
+html[data-theme="dark"] body article.card.tool.shrink-tool,
+html[data-theme="dark"] body article.card.tool.sched-tool,
+html[data-theme="dark"] body article.card.tool.cap-tool{
+  background-color:#0c1e33!important;background-image:none!important;color:#eef5ff!important}
+html[data-theme="light"] body article.card.tool.shrink-tool,
+html[data-theme="light"] body article.card.tool.sched-tool,
+html[data-theme="light"] body article.card.tool.cap-tool{
+  background-color:#ffffff!important;background-image:none!important;color:#0c1c30!important}
+/* Inner panels, summary cards, table wrappers: solid in both themes */
+html[data-theme="dark"] body .shrink-group,html[data-theme="dark"] body .cap-shrink,
+html[data-theme="dark"] body .cap-card,html[data-theme="dark"] body .cap-table-wrap{
+  background-color:#10263f!important;background-image:none!important;color:#eef5ff!important}
+html[data-theme="light"] body .shrink-group,html[data-theme="light"] body .cap-shrink,
+html[data-theme="light"] body .cap-card,html[data-theme="light"] body .cap-table-wrap{
+  background-color:#eef5fc!important;background-image:none!important;color:#0c1c30!important}
+/* Headings + strong values inside the three tools */
+html[data-theme="dark"] body .shrink-tool h3,html[data-theme="dark"] body .sched-tool h3,
+html[data-theme="dark"] body .cap-tool h3,html[data-theme="dark"] body .shrink-tool h4,
+html[data-theme="dark"] body .cap-tool h4,html[data-theme="dark"] body .tool-result .row strong,
+html[data-theme="dark"] body .roster td,html[data-theme="dark"] body .cap-table td{
+  color:#eef5ff!important}
+html[data-theme="light"] body .shrink-tool h3,html[data-theme="light"] body .sched-tool h3,
+html[data-theme="light"] body .cap-tool h3,html[data-theme="light"] body .shrink-tool h4,
+html[data-theme="light"] body .cap-tool h4,html[data-theme="light"] body .tool-result .row strong,
+html[data-theme="light"] body .roster td,html[data-theme="light"] body .cap-table td{
+  color:#0c1c30!important}
+/* Labels, hints, rows, table headers, legends, status */
+html[data-theme="dark"] body .tool .field label,html[data-theme="dark"] body .tool .hint,
+html[data-theme="dark"] body .tool-result .row,html[data-theme="dark"] body .roster th,
+html[data-theme="dark"] body .cap-table thead th,html[data-theme="dark"] body .stack-legend,
+html[data-theme="dark"] body .group-note,html[data-theme="dark"] body .cap-shrink p,
+html[data-theme="dark"] body .cap-card span,html[data-theme="dark"] body .cap-status{
+  color:#c3d5e8!important}
+html[data-theme="light"] body .tool .field label,html[data-theme="light"] body .tool .hint,
+html[data-theme="light"] body .tool-result .row,html[data-theme="light"] body .roster th,
+html[data-theme="light"] body .cap-table thead th,html[data-theme="light"] body .stack-legend,
+html[data-theme="light"] body .group-note,html[data-theme="light"] body .cap-shrink p,
+html[data-theme="light"] body .cap-card span,html[data-theme="light"] body .cap-status{
+  color:#3d5875!important}
+/* Formula strips + sticky table header: solid */
+html[data-theme="dark"] body .tool .formula{background-color:#10263f!important;background-image:none!important;color:#c3d5e8!important}
+html[data-theme="light"] body .tool .formula{background-color:#eef5fc!important;background-image:none!important;color:#3d5875!important}
+html[data-theme="dark"] body .cap-table thead th{background-color:#0b1830!important}
+html[data-theme="light"] body .cap-table thead th{background-color:#e8f1fb!important}
+/* Inputs: solid */
+html[data-theme="dark"] body .tool .field input[type=number]{
+  background-color:#0a1a2e!important;color:#eef5ff!important}
+html[data-theme="light"] body .tool .field input[type=number]{
+  background-color:#ffffff!important;color:#0c1c30!important}
+/* Big result numbers: solid accent text (no transparent gradient text) */
+html[data-theme="dark"] body .tool-result .big,html[data-theme="dark"] body .cap-card strong,
+html[data-theme="dark"] body .metric strong{
+  background:none!important;-webkit-text-fill-color:#38bdf8!important;color:#38bdf8!important}
+html[data-theme="light"] body .tool-result .big,html[data-theme="light"] body .cap-card strong,
+html[data-theme="light"] body .metric strong{
+  background:none!important;-webkit-text-fill-color:#0284c7!important;color:#0284c7!important}
+/* Capacity buttons: solid fills so both are unmistakable in either theme */
+html[data-theme="dark"] body .cap-btn,html[data-theme="light"] body .cap-btn{
+  background-color:#0284c7!important;background-image:none!important;color:#ffffff!important;
+  border:2px solid #0284c7!important}
+html[data-theme="dark"] body .cap-btn.secondary{
+  background-color:#059669!important;background-image:none!important;color:#ffffff!important;
+  border:2px solid #34d399!important}
+html[data-theme="light"] body .cap-btn.secondary{
+  background-color:#059669!important;background-image:none!important;color:#ffffff!important;
+  border:2px solid #047857!important}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -787,7 +864,6 @@ Message me on LinkedIn</a>
   var saved=null;
   try{saved=localStorage.getItem("theme");}catch(e){}
   if(saved==="light"||saved==="dark"){setTheme(saved);}
-  else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){setTheme("light");}
   else{setTheme("dark");}
   toggle.addEventListener("click",function(){
     setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
