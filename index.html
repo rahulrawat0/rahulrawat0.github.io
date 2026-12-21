@@ -165,6 +165,61 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none;font-weight:700}
 footer a:hover{color:var(--text)}
+/* Typing effect + mouse glow */
+.type-line{font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:800;margin:6px 0 0;min-height:1.6em}
+.type-line .typed{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type-line .caret{display:inline-block;width:3px;height:1.05em;background:var(--accent2);vertical-align:-0.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(56,189,248,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+main,footer{position:relative;z-index:1}
+/* Tilt cards */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease,border-color .18s}
+.tilt:hover{border-color:var(--accent)}
+/* Tools */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool{display:flex;flex-direction:column;gap:14px}
+.tool h3{margin:0}
+.tool .formula{font-size:.86rem;color:var(--muted);background:var(--tag-bg);border:1px dashed var(--line);
+  border-radius:12px;padding:9px 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.field label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:750;color:var(--muted);margin-bottom:5px}
+.field label output{color:var(--accent2);font-weight:850}
+.field input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.field input[type=number]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font:inherit;font-weight:700}
+.tool-result{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.tool-result .big{font-size:2rem;font-weight:900;line-height:1.05;
+  background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tool-result .row{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted)}
+.tool-result .row strong{color:var(--text)}
+.meter{height:12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s ease;
+  background:linear-gradient(92deg,var(--accent3),var(--accent),var(--accent2))}
+/* Donut + bar charts */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.chart-card{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.donut-wrap{position:relative;width:190px;height:190px}
+.donut-wrap svg{transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center strong{font-size:2rem;line-height:1}
+.donut-center span{color:var(--muted);font-size:.82rem}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.vbars{display:flex;align-items:flex-end;gap:14px;height:190px;padding-top:8px}
+.vbar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.vbar .col{width:100%;max-width:54px;border-radius:10px 10px 4px 4px;height:0;transition:height 1.1s cubic-bezier(.22,1,.36,1);
+  background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.vbar:nth-child(2) .col{background:linear-gradient(180deg,var(--accent2),var(--accent3))}
+.vbar:nth-child(3) .col{background:linear-gradient(180deg,var(--accent3),var(--accent))}
+.vbar b{font-size:.95rem}
+.vbar span{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.3}
+.tools-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+.fc-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.roster{width:100%;border-collapse:collapse;font-size:.9rem}
+.roster th,.roster td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.roster th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.roster td strong{color:var(--accent2)}
+@media(max-width:860px){.tools-grid,.charts,.tools-grid-2{grid-template-columns:1fr}.fc-inputs{grid-template-columns:repeat(2,1fr)}}
 /* Scroll reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:none}
@@ -185,11 +240,12 @@ footer a:hover{color:var(--text)}
 </style>
 </head>
 <body>
+<div id="glow" aria-hidden="true"></div>
 <header>
 <div class="wrap"><nav aria-label="Main navigation">
 <a class="brand" href="#top">Rahul <span>Rawat</span></a>
 <div class="links">
-<a href="#impact">Impact</a><a href="#profile">Profile</a><a href="#open-to-work">Open to Work</a><a href="#contact">Contact</a>
+<a href="#impact">Impact</a><a href="#tools">WFM Tools</a><a href="#profile">Profile</a><a href="#open-to-work">Open to Work</a><a href="#contact">Contact</a>
 <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light mode" title="Dark / Light mode">🌙</button>
 </div>
 </nav></div>
@@ -199,6 +255,7 @@ footer a:hover{color:var(--text)}
 <section class="hero" aria-label="Introduction">
 <div class="eyebrow">Workforce Management • Capacity Planning • RTA</div>
 <h1>Rahul Singh Rawat — planning people, time &amp; performance <span class="gradient">with data.</span></h1>
+<p class="type-line" aria-label="Roles: Workforce Management Analyst, Capacity Planner, Real-Time Analyst, Forecasting Specialist"><span aria-hidden="true">I work as a <span class="typed" id="typedRole">Workforce Management Analyst</span><span class="caret"></span></span></p>
 <p class="lead">I’m a <strong>Workforce Management Analyst</strong> based in <strong>Delhi NCR</strong> with <strong>6 years of experience</strong> across capacity planning, forecasting, scheduling, intraday management, real-time adherence and operational reporting — using <strong>Verint, Monet and Power BI</strong>.</p>
 <div><span class="open-badge"><span class="dot" aria-hidden="true"></span>Open to Work — WFM Analyst roles • Remote / Hybrid • Notice period 30 days</span></div>
 <div class="actions">
@@ -235,6 +292,131 @@ View GitHub</a>
 <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
 <h3>Real-Time Analytics</h3>
 <p>Schedule adherence, RTA alerts, KPI tracking, root-cause analysis and clear operational reporting for faster decisions.</p>
+</article>
+</div>
+</section>
+
+<section id="tools" class="reveal" aria-label="Interactive workforce management tools">
+<h2>Try my WFM tools 🧮</h2>
+<p class="section-intro">The same maths I use every day — live in your browser. Drag the sliders and watch the numbers change. No sign-up, nothing leaves your device.</p>
+<div class="tools-grid">
+
+<article class="card tool tilt">
+<h3>📉 Shrinkage Calculator</h3>
+<div class="formula">Shrinkage % = (Scheduled − Productive) ÷ Scheduled × 100</div>
+<div class="field"><label>Scheduled agents <output id="shSchedOut">100</output></label>
+<input type="range" id="shSched" min="10" max="500" value="100" aria-label="Scheduled agents"></div>
+<div class="field"><label>Productive agents <output id="shProdOut">80</output></label>
+<input type="range" id="shProd" min="1" max="500" value="80" aria-label="Productive agents"></div>
+<div class="tool-result">
+<div class="big" id="shResult">20.0%</div>
+<div class="meter"><i id="shMeter"></i></div>
+<div class="row"><span>Shrinkage</span><strong id="shPct">20.0%</strong></div>
+<div class="row"><span>To get 80 productive, roster</span><strong id="shRoster">100 agents</strong></div>
+</div>
+</article>
+
+<article class="card tool tilt">
+<h3>👥 Staffing Calculator (Erlang C)</h3>
+<div class="formula">Erlang C estimate — agents needed for your service-level target</div>
+<div class="field"><label>Calls per hour <output id="erCallsOut">200</output></label>
+<input type="range" id="erCalls" min="10" max="2000" step="10" value="200" aria-label="Calls per hour"></div>
+<div class="field"><label>AHT (seconds) <output id="erAhtOut">300</output></label>
+<input type="range" id="erAht" min="60" max="900" step="10" value="300" aria-label="Average handle time in seconds"></div>
+<div class="field"><label>Target: % answered in 20s <output id="erSlOut">80%</output></label>
+<input type="range" id="erSl" min="50" max="99" value="80" aria-label="Target service level percent"></div>
+<div class="tool-result">
+<div class="big" id="erResult">— agents</div>
+<div class="row"><span>Traffic intensity</span><strong id="erTraffic">— Erlangs</strong></div>
+<div class="row"><span>Expected occupancy</span><strong id="erOcc">—</strong></div>
+<div class="row"><span>With 20% shrinkage, roster</span><strong id="erRoster">—</strong></div>
+</div>
+</article>
+
+<article class="card tool tilt">
+<h3>🎯 Occupancy Checker</h3>
+<div class="formula">Occupancy % = Busy time ÷ Logged-in time × 100</div>
+<div class="field"><label>Agents logged in <output id="ocAgentsOut">25</output></label>
+<input type="range" id="ocAgents" min="1" max="200" value="25" aria-label="Agents logged in"></div>
+<div class="field"><label>Calls handled / hour <output id="ocCallsOut">180</output></label>
+<input type="range" id="ocCalls" min="10" max="1500" step="10" value="180" aria-label="Calls handled per hour"></div>
+<div class="field"><label>AHT (seconds) <output id="ocAhtOut">300</output></label>
+<input type="range" id="ocAht" min="60" max="900" step="10" value="300" aria-label="Average handle time in seconds"></div>
+<div class="tool-result">
+<div class="big" id="ocResult">60.0%</div>
+<div class="meter"><i id="ocMeter"></i></div>
+<div class="row"><span>Occupancy</span><strong id="ocPct">60.0%</strong></div>
+<div class="row"><span>Verdict</span><strong id="ocVerdict">Healthy zone ✅</strong></div>
+</div>
+</article>
+</div>
+
+<div class="tools-grid-2">
+<article class="card tool tilt">
+<h3>📈 Forecasting Tool</h3>
+<div class="formula">Next week = linear trend of last 4 weeks (least-squares). Estimate only — seasonality/events not included.</div>
+<div class="fc-inputs">
+<div class="field"><label>Week 1 volume</label><input type="number" id="fcW1" value="8200" min="0" aria-label="Week 1 volume"></div>
+<div class="field"><label>Week 2 volume</label><input type="number" id="fcW2" value="8600" min="0" aria-label="Week 2 volume"></div>
+<div class="field"><label>Week 3 volume</label><input type="number" id="fcW3" value="9100" min="0" aria-label="Week 3 volume"></div>
+<div class="field"><label>Week 4 volume</label><input type="number" id="fcW4" value="9600" min="0" aria-label="Week 4 volume"></div>
+</div>
+<svg id="fcChart" viewBox="0 0 320 130" width="100%" height="130" role="img" aria-label="Bar chart of last 4 weeks volume and next week forecast"></svg>
+<div class="tool-result">
+<div class="big" id="fcResult">—</div>
+<div class="row"><span>Next week forecast</span><strong id="fcNext">—</strong></div>
+<div class="row"><span>4-week average</span><strong id="fcAvg">—</strong></div>
+<div class="row"><span>Weekly trend</span><strong id="fcTrend">—</strong></div>
+</div>
+</article>
+
+<article class="card tool tilt">
+<h3>🗓️ Scheduling / Roster Tool</h3>
+<div class="formula">Roster = required ÷ (1 − shrinkage) × 7/5 weekly-off cover. Breaks staggered in 30-min waves.</div>
+<div class="field"><label>Agents needed on floor (peak) <output id="scReqOut">40</output></label>
+<input type="range" id="scReq" min="5" max="300" value="40" aria-label="Agents needed on floor at peak"></div>
+<div class="field"><label>Shrinkage % <output id="scShrOut">20%</output></label>
+<input type="range" id="scShr" min="0" max="50" value="20" aria-label="Shrinkage percent"></div>
+<div class="field"><label>Shift start hour <output id="scStartOut">9 AM</output></label>
+<input type="range" id="scStart" min="0" max="20" value="9" aria-label="Shift start hour"></div>
+<div style="overflow-x:auto"><table class="roster" aria-label="Suggested roster with staggered breaks">
+<thead><tr><th>Wave</th><th>Agents</th><th>Shift</th><th>Break</th></tr></thead>
+<tbody id="scTable"></tbody>
+</table></div>
+<div class="tool-result">
+<div class="big" id="scResult">—</div>
+<div class="row"><span>Total roster strength</span><strong id="scTotal">—</strong></div>
+<div class="row"><span>Per day on roster</span><strong id="scPerDay">—</strong></div>
+</div>
+</article>
+</div>
+
+<div class="charts">
+<article class="card chart-card tilt">
+<h3>Where my 6 years went</h3>
+<div class="donut-wrap">
+<svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Donut chart of experience by company: Teleperformance about 2.2 years, Foundever about 0.9 years, Teknowledge about 3 years">
+<circle cx="95" cy="95" r="78" fill="none" stroke="var(--line)" stroke-width="24"/>
+<circle id="donutSeg1" cx="95" cy="95" r="78" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linecap="round"/>
+<circle id="donutSeg2" cx="95" cy="95" r="78" fill="none" stroke="#34d399" stroke-width="24" stroke-linecap="round"/>
+<circle id="donutSeg3" cx="95" cy="95" r="78" fill="none" stroke="#a78bfa" stroke-width="24" stroke-linecap="round"/>
+</svg>
+<div class="donut-center"><strong>6 yrs</strong><span>WFM experience</span></div>
+</div>
+<div class="legend">
+<span><i style="background:#38bdf8"></i>Teknowledge ~3 yrs</span>
+<span><i style="background:#34d399"></i>Foundever ~0.9 yrs</span>
+<span><i style="background:#a78bfa"></i>Teleperformance ~2.2 yrs</span>
+</div>
+</article>
+<article class="card chart-card tilt">
+<h3>Impact at a glance</h3>
+<div class="vbars" role="img" aria-label="Bar chart: 98 percent SLA compliance, 95 percent schedule accuracy, 30 percent RTA violation reduction">
+<div class="vbar"><b>98%</b><div class="col" data-height="98"></div><span>SLA compliance</span></div>
+<div class="vbar"><b>95%</b><div class="col" data-height="95"></div><span>Schedule accuracy</span></div>
+<div class="vbar"><b>30%</b><div class="col" data-height="30"></div><span>RTA violations cut</span></div>
+</div>
+<p style="color:var(--muted);margin:0">Real numbers from my roles — details in the Experience tab below.</p>
 </article>
 </div>
 </section>
@@ -470,6 +652,205 @@ Message me on LinkedIn</a>
     revealEls.forEach(function(el){el.classList.add("visible");});
     counters.forEach(function(el){el.textContent=el.getAttribute("data-target");});
   }
+
+  /* ---------- Typing effect ---------- */
+  var roles=["Workforce Management Analyst","Capacity Planner","Real-Time Analyst (RTA)","Forecasting Specialist","Scheduling Expert"];
+  var typedEl=document.getElementById("typedRole");
+  if(typedEl){
+    var ri=0,ci=roles[0].length,deleting=true;
+    (function typeLoop(){
+      var word=roles[ri];
+      if(deleting){
+        ci--;
+        if(ci<=0){ci=0;deleting=false;ri=(ri+1)%roles.length;word=roles[ri];}
+      }else{
+        ci++;
+        if(ci>=word.length){ci=word.length;deleting=true;typedEl.textContent=word;setTimeout(typeLoop,1900);return;}
+      }
+      typedEl.textContent=word.slice(0,ci);
+      setTimeout(typeLoop,deleting?34:62);
+    })();
+  }
+
+  /* ---------- Mouse glow + tilt ---------- */
+  var glow=document.getElementById("glow");
+  if(glow&&window.matchMedia&&window.matchMedia("(pointer:fine)").matches){
+    document.addEventListener("mousemove",function(e){
+      glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";glow.style.opacity="1";
+    });
+    document.addEventListener("mouseleave",function(){glow.style.opacity="0";});
+  }
+  if(window.matchMedia&&window.matchMedia("(pointer:fine)").matches){
+    document.querySelectorAll(".tilt,#impact .card,.metric").forEach(function(card){
+      card.classList.add("tilt");
+      card.addEventListener("mousemove",function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+        card.style.transform="perspective(800px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-2px)";
+      });
+      card.addEventListener("mouseleave",function(){card.style.transform="";});
+    });
+  }
+
+  /* ---------- WFM calculators (pure functions, unit-tested) ---------- */
+  function shrinkagePct(scheduled,productive){
+    if(scheduled<=0){return 0;}
+    return (scheduled-productive)/scheduled*100;
+  }
+  function rosterFor(productiveNeeded,shrinkage){
+    if(shrinkage>=100){return Infinity;}
+    return Math.ceil(productiveNeeded/(1-shrinkage/100));
+  }
+  function erlangC(agents,traffic){
+    /* Probability a call waits, Erlang C. Stable iterative Erlang B then convert. */
+    if(agents<=traffic){return 1;}
+    var b=1;
+    for(var n=1;n<=agents;n++){b=(traffic*b)/(n+traffic*b);}
+    var rho=traffic/agents;
+    return b/(1-rho*(1-b));
+  }
+  function serviceLevel(agents,traffic,ahtSec,answerSec){
+    var pw=erlangC(agents,traffic);
+    return 1-pw*Math.exp(-(agents-traffic)*answerSec/ahtSec);
+  }
+  function agentsNeeded(callsPerHour,ahtSec,targetSL,answerSec){
+    var traffic=callsPerHour*ahtSec/3600;
+    var agents=Math.max(1,Math.floor(traffic)+1);
+    while(serviceLevel(agents,traffic,ahtSec,answerSec)<targetSL&&agents<5000){agents++;}
+    return {agents:agents,traffic:traffic,occupancy:traffic/agents*100,
+            sl:serviceLevel(agents,traffic,ahtSec,answerSec)*100};
+  }
+  function occupancyPct(agents,callsPerHour,ahtSec){
+    if(agents<=0){return 0;}
+    return callsPerHour*ahtSec/3600/agents*100;
+  }
+  window.__wfm={shrinkagePct:shrinkagePct,rosterFor:rosterFor,erlangC:erlangC,
+    serviceLevel:serviceLevel,agentsNeeded:agentsNeeded,occupancyPct:occupancyPct};
+
+  function bind(id){return document.getElementById(id);}
+  function on(ids,fn){ids.forEach(function(id){var el=bind(id);if(el){el.addEventListener("input",fn);}});fn();}
+
+  /* Shrinkage */
+  on(["shSched","shProd"],function(){
+    var s=+bind("shSched").value,p=Math.min(+bind("shProd").value,s);
+    bind("shSchedOut").textContent=s;bind("shProdOut").textContent=p;
+    var pct=shrinkagePct(s,p);
+    bind("shResult").textContent=pct.toFixed(1)+"%";
+    bind("shPct").textContent=pct.toFixed(1)+"%";
+    bind("shMeter").style.width=Math.min(pct,100)+"%";
+    bind("shRoster").textContent=rosterFor(p,pct)+" agents";
+  });
+  /* Erlang staffing */
+  on(["erCalls","erAht","erSl"],function(){
+    var calls=+bind("erCalls").value,aht=+bind("erAht").value,sl=+bind("erSl").value;
+    bind("erCallsOut").textContent=calls;bind("erAhtOut").textContent=aht;bind("erSlOut").textContent=sl+"%";
+    var r=agentsNeeded(calls,aht,sl/100,20);
+    bind("erResult").textContent=r.agents+" agents";
+    bind("erTraffic").textContent=r.traffic.toFixed(1)+" Erlangs";
+    bind("erOcc").textContent=r.occupancy.toFixed(1)+"%";
+    bind("erRoster").textContent=rosterFor(r.agents,20)+" agents";
+  });
+  /* Occupancy */
+  on(["ocAgents","ocCalls","ocAht"],function(){
+    var a=+bind("ocAgents").value,c=+bind("ocCalls").value,aht=+bind("ocAht").value;
+    bind("ocAgentsOut").textContent=a;bind("ocCallsOut").textContent=c;bind("ocAhtOut").textContent=aht;
+    var occ=occupancyPct(a,c,aht);
+    bind("ocResult").textContent=occ.toFixed(1)+"%";
+    bind("ocPct").textContent=occ.toFixed(1)+"%";
+    bind("ocMeter").style.width=Math.min(occ,100)+"%";
+    bind("ocVerdict").textContent=
+      occ>100?"Overloaded — understaffed 🔴":
+      occ>=90?"Very hot — burnout risk 🟠":
+      occ>=75?"Busy but sustainable 🟡":
+      occ>=55?"Healthy zone ✅":"Under-utilised 🔵";
+  });
+
+  /* Forecasting: least-squares linear trend */
+  function forecastNext(weeks){
+    var n=weeks.length,sx=0,sy=0,sxy=0,sxx=0,i;
+    for(i=0;i<n;i++){var x=i+1;sx+=x;sy+=weeks[i];sxy+=x*weeks[i];sxx+=x*x;}
+    var slope=(n*sxy-sx*sy)/(n*sxx-sx*sx);
+    var intercept=(sy-slope*sx)/n;
+    return {next:Math.max(0,Math.round(intercept+slope*(n+1))),
+            avg:Math.round(sy/n),slope:Math.round(slope)};
+  }
+  function rosterPlan(required,shrinkage,startHour){
+    var perDay=rosterFor(required,shrinkage);
+    var total=Math.ceil(perDay*7/5);
+    var waves=4,base=Math.floor(perDay/waves),rem=perDay-base*waves,rows=[];
+    for(var i=0;i<waves;i++){
+      var agents=base+(i<rem?1:0);
+      var breakHour=(startHour+3)+i*0.5;
+      rows.push({wave:i+1,agents:agents,
+        shift:fmtHour(startHour)+" – "+fmtHour(startHour+9),
+        breakTime:fmtHour(breakHour)+" – "+fmtHour(breakHour+0.5)});
+    }
+    return {perDay:perDay,total:total,rows:rows};
+  }
+  function fmtHour(h){
+    h=((h%24)+24)%24;
+    var hh=Math.floor(h),mm=(h-hh)>=0.5?"30":"00";
+    var ap=hh>=12?"PM":"AM",h12=hh%12;if(h12===0){h12=12;}
+    return h12+":"+mm+" "+ap;
+  }
+  window.__wfm.forecastNext=forecastNext;
+  window.__wfm.rosterPlan=rosterPlan;
+
+  on(["fcW1","fcW2","fcW3","fcW4"],function(){
+    var weeks=["fcW1","fcW2","fcW3","fcW4"].map(function(id){return Math.max(0,+bind(id).value||0);});
+    var f=forecastNext(weeks);
+    bind("fcResult").textContent=f.next.toLocaleString("en-IN");
+    bind("fcNext").textContent=f.next.toLocaleString("en-IN")+" contacts";
+    bind("fcAvg").textContent=f.avg.toLocaleString("en-IN");
+    bind("fcTrend").textContent=(f.slope>=0?"+":"")+f.slope.toLocaleString("en-IN")+" / week";
+    var vals=weeks.concat([f.next]),max=Math.max.apply(null,vals.concat([1]));
+    var labels=["W1","W2","W3","W4","Next"],svg="";
+    vals.forEach(function(v,i){
+      var h=Math.max(4,v/max*92),x=18+i*62,y=108-h;
+      var fill=i===4?"url(#fcGrad)":"rgba(56,189,248,.55)";
+      svg+='<rect x="'+x+'" y="'+y+'" width="42" height="'+h+'" rx="7" fill="'+fill+'"/>';
+      svg+='<text x="'+(x+21)+'" y="'+(y-6)+'" text-anchor="middle" font-size="10" fill="currentColor">'+v.toLocaleString("en-IN")+'</text>';
+      svg+='<text x="'+(x+21)+'" y="124" text-anchor="middle" font-size="10" fill="currentColor" opacity=".65">'+labels[i]+'</text>';
+    });
+    bind("fcChart").innerHTML='<defs><linearGradient id="fcGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>'+svg;
+  });
+  on(["scReq","scShr","scStart"],function(){
+    var req=+bind("scReq").value,shr=+bind("scShr").value,start=+bind("scStart").value;
+    bind("scReqOut").textContent=req;bind("scShrOut").textContent=shr+"%";
+    bind("scStartOut").textContent=fmtHour(start);
+    var plan=rosterPlan(req,shr,start);
+    bind("scResult").textContent=plan.total+" agents";
+    bind("scTotal").textContent=plan.total+" (with weekly-off cover)";
+    bind("scPerDay").textContent=plan.perDay+" agents";
+    bind("scTable").innerHTML=plan.rows.map(function(r){
+      return "<tr><td>Wave "+r.wave+"</td><td><strong>"+r.agents+"</strong></td><td>"+r.shift+"</td><td>"+r.breakTime+"</td></tr>";
+    }).join("");
+  });
+
+  /* ---------- Charts animate on scroll ---------- */
+  function animateCharts(){
+    var C=2*Math.PI*78, parts=[3,0.9,2.2], total=6.1, offset=0;
+    ["donutSeg1","donutSeg2","donutSeg3"].forEach(function(id,i){
+      var seg=document.getElementById(id);if(!seg){return;}
+      var len=parts[i]/total*C;
+      seg.style.transition="stroke-dasharray 1.2s ease, stroke-dashoffset 1.2s ease";
+      seg.setAttribute("stroke-dasharray",Math.max(len-4,0)+" "+C);
+      seg.setAttribute("stroke-dashoffset",-offset);
+      offset+=len;
+    });
+    document.querySelectorAll(".vbar .col").forEach(function(col){
+      col.style.height=(+col.getAttribute("data-height")*1.35)+"px";
+    });
+  }
+  var toolsSec=document.getElementById("tools");
+  if(toolsSec&&"IntersectionObserver" in window){
+    var tio=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){animateCharts();tio.disconnect();}
+      });
+    },{threshold:0.15});
+    tio.observe(toolsSec);
+  }else{animateCharts();}
 })();
 </script>
 </body>
