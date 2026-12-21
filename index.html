@@ -478,6 +478,35 @@ html[data-theme="light"] body .cap-btn.secondary{
 .skip-link:focus{left:0}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
 textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+/* === Mobile nav + tap targets (21 Dec 2026, developer mobile-width check) ===
+   Phone par nav links pehle display:none the (hamburger bhi nahi), sticky
+   header overflow-x:hidden ki wajah se chipak nahi raha tha, aur workbook
+   ke yellow cells <16px the (iOS Safari focus par auto-zoom karta hai). */
+html{scroll-padding-top:84px}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+@media(max-width:860px){
+  html{scroll-padding-top:136px}
+  nav{flex-wrap:wrap;position:relative;gap:10px 14px;padding:12px 0;min-height:0}
+  .brand{display:inline-flex;align-items:center;min-height:44px}
+  .theme-btn{position:absolute;top:12px;right:0;width:44px;height:44px}
+  .links{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    gap:8px;padding:2px 2px 6px;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel);
+    white-space:nowrap;flex:none}
+  .tab-btn{min-height:44px}
+  footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+}
+@media(max-width:700px){
+  .sheet-input{font-size:16px;width:132px}
+  .sheet-tab{min-height:44px;padding:12px 16px}
+}
+@media(max-width:480px){
+  .open-badge{border-radius:18px;align-items:flex-start;line-height:1.45}
+  .open-badge .dot{flex:none;margin-top:7px}
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
