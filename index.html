@@ -177,7 +177,7 @@ main,footer{position:relative;z-index:1}
 .tilt{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease,border-color .18s}
 .tilt:hover{border-color:var(--accent)}
 /* Tools */
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .tool{display:flex;flex-direction:column;gap:14px}
 .tool h3{margin:0}
 .tool .formula{font-size:.86rem;color:var(--muted);background:var(--tag-bg);border:1px dashed var(--line);
@@ -195,6 +195,30 @@ main,footer{position:relative;z-index:1}
 .meter{height:12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
 .meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s ease;
   background:linear-gradient(92deg,var(--accent3),var(--accent),var(--accent2))}
+/* Shrinkage breakdown */
+.shrink-tool{grid-column:1/-1}
+.shrink-base{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.shrink-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shrink-group{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.shrink-group h4{margin:0 0 2px;font-size:1rem}
+.shrink-group .group-note{color:var(--muted);font-size:.84rem;margin:0 0 14px}
+.shrink-group .field{margin-top:12px}
+.shrink-group .field:first-of-type{margin-top:0}
+.field .hint{display:block;color:var(--muted);font-size:.78rem;font-weight:600;margin:-2px 0 5px}
+.field-pair{display:grid;grid-template-columns:1fr 82px;gap:12px;align-items:center}
+.field-pair input[type=number]{padding:8px 10px;text-align:center}
+.stack-bar{display:flex;height:18px;border-radius:99px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
+.stack-bar i{display:block;height:100%;width:0;transition:width .35s ease}
+.stack-bar .seg-in-planned{background:var(--accent)}
+.stack-bar .seg-in-unplanned{background:var(--accent3)}
+.stack-bar .seg-out-planned{background:var(--accent2)}
+.stack-bar .seg-out-unplanned{background:#f59e0b}
+.stack-bar .seg-productive{background:transparent}
+.stack-legend{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.stack-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.shrink-results{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 24px}
+.shrink-warning{display:none;color:#f59e0b;font-size:.88rem;font-weight:750}
+@media(max-width:700px){.shrink-base,.shrink-groups,.shrink-results{grid-template-columns:1fr}}
 /* Donut + bar charts */
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .chart-card{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
@@ -301,18 +325,79 @@ View GitHub</a>
 <p class="section-intro">The same maths I use every day — live in your browser. Drag the sliders and watch the numbers change. No sign-up, nothing leaves your device.</p>
 <div class="tools-grid">
 
-<article class="card tool tilt">
-<h3>📉 Shrinkage Calculator</h3>
-<div class="formula">Shrinkage % = (Scheduled − Productive) ÷ Scheduled × 100</div>
-<div class="field"><label>Scheduled agents <output id="shSchedOut">100</output></label>
-<input type="range" id="shSched" min="10" max="500" value="100" aria-label="Scheduled agents"></div>
-<div class="field"><label>Productive agents <output id="shProdOut">80</output></label>
-<input type="range" id="shProd" min="1" max="500" value="80" aria-label="Productive agents"></div>
+<article class="card tool tilt shrink-tool">
+<h3>📉 Shrinkage Calculator — Planned vs Unplanned</h3>
+<div class="formula">Total Shrinkage % = (In-Office + Out-of-Office) ÷ Scheduled × 100 &nbsp;•&nbsp; Roster needed = Productive needed ÷ (1 − Total Shrinkage)</div>
+<div class="shrink-base">
+<div class="field"><label for="shSched">Scheduled agents</label>
+<span class="hint">Total agents rostered for the day / interval</span>
+<div class="field-pair">
+<input type="range" id="shSched" min="10" max="500" value="100" aria-label="Scheduled agents">
+<input type="number" id="shSchedNum" min="10" max="500" value="100" aria-label="Scheduled agents (number)">
+</div></div>
+<div class="field"><label for="shTarget">Productive agents needed</label>
+<span class="hint">Agents you actually need on the floor</span>
+<div class="field-pair">
+<input type="range" id="shTarget" min="1" max="500" value="80" aria-label="Productive agents needed">
+<input type="number" id="shTargetNum" min="1" max="500" value="80" aria-label="Productive agents needed (number)">
+</div></div>
+</div>
+<div class="shrink-groups">
+<div class="shrink-group">
+<h4>🏢 In-Office Shrinkage</h4>
+<p class="group-note">Present at work, but not productive on the floor.</p>
+<div class="field"><label for="shInPlanned">Planned — in-office</label>
+<span class="hint">Training, coaching, meetings, breaks</span>
+<div class="field-pair">
+<input type="range" id="shInPlanned" min="0" max="100" value="5" aria-label="Planned — in-office">
+<input type="number" id="shInPlannedNum" min="0" max="500" value="5" aria-label="Planned — in-office (number)">
+</div></div>
+<div class="field"><label for="shInUnplanned">Unplanned — in-office</label>
+<span class="hint">System downtime, late login, early logout</span>
+<div class="field-pair">
+<input type="range" id="shInUnplanned" min="0" max="100" value="3" aria-label="Unplanned — in-office">
+<input type="number" id="shInUnplannedNum" min="0" max="500" value="3" aria-label="Unplanned — in-office (number)">
+</div></div>
+</div>
+<div class="shrink-group">
+<h4>🏠 Out-of-Office Shrinkage</h4>
+<p class="group-note">Away from work — not available for the shift.</p>
+<div class="field"><label for="shOutPlanned">Planned — out-of-office</label>
+<span class="hint">Planned leaves, weekly off, holidays</span>
+<div class="field-pair">
+<input type="range" id="shOutPlanned" min="0" max="100" value="8" aria-label="Planned — out-of-office">
+<input type="number" id="shOutPlannedNum" min="0" max="500" value="8" aria-label="Planned — out-of-office (number)">
+</div></div>
+<div class="field"><label for="shOutUnplanned">Unplanned — out-of-office</label>
+<span class="hint">Unplanned / sick leave, absenteeism</span>
+<div class="field-pair">
+<input type="range" id="shOutUnplanned" min="0" max="100" value="4" aria-label="Unplanned — out-of-office">
+<input type="number" id="shOutUnplannedNum" min="0" max="500" value="4" aria-label="Unplanned — out-of-office (number)">
+</div></div>
+</div>
+</div>
 <div class="tool-result">
 <div class="big" id="shResult">20.0%</div>
-<div class="meter"><i id="shMeter"></i></div>
-<div class="row"><span>Shrinkage</span><strong id="shPct">20.0%</strong></div>
-<div class="row"><span>To get 80 productive, roster</span><strong id="shRoster">100 agents</strong></div>
+<div class="stack-bar" role="img" aria-label="Shrinkage breakdown bar: in-office planned, in-office unplanned, out-of-office planned, out-of-office unplanned, and productive remainder">
+<i class="seg-in-planned" id="shSegInPlanned"></i><i class="seg-in-unplanned" id="shSegInUnplanned"></i><i class="seg-out-planned" id="shSegOutPlanned"></i><i class="seg-out-unplanned" id="shSegOutUnplanned"></i><i class="seg-productive" id="shSegProductive"></i>
+</div>
+<div class="stack-legend">
+<span><i style="background:var(--accent)"></i>In-office planned</span>
+<span><i style="background:var(--accent3)"></i>In-office unplanned</span>
+<span><i style="background:var(--accent2)"></i>Out-of-office planned</span>
+<span><i style="background:#f59e0b"></i>Out-of-office unplanned</span>
+<span><i style="background:var(--panel2);border:1px solid var(--line)"></i>Productive</span>
+</div>
+<div class="shrink-results">
+<div class="row"><span>Total shrinkage</span><strong id="shPct">20.0%</strong></div>
+<div class="row"><span>In-office shrinkage</span><strong id="shInPct">8.0%</strong></div>
+<div class="row"><span>Out-of-office shrinkage</span><strong id="shOutPct">12.0%</strong></div>
+<div class="row"><span>Planned shrinkage</span><strong id="shPlannedPct">13.0%</strong></div>
+<div class="row"><span>Unplanned shrinkage</span><strong id="shUnplannedPct">7.0%</strong></div>
+<div class="row"><span>Productive agents (of scheduled)</span><strong id="shProductive">80 agents</strong></div>
+<div class="row"><span id="shRosterLabel">To get 80 productive, roster</span><strong id="shRoster">100 agents</strong></div>
+</div>
+<div class="shrink-warning" id="shWarning">⚠️ Shrinkage is 100% or more — no productive agents left. Reduce the shrinkage inputs.</div>
 </div>
 </article>
 
@@ -701,6 +786,28 @@ Message me on LinkedIn</a>
     if(shrinkage>=100){return Infinity;}
     return Math.ceil(productiveNeeded/(1-shrinkage/100));
   }
+  function shrinkageBreakdown(scheduled,inPlanned,inUnplanned,outPlanned,outUnplanned,productiveNeeded){
+    scheduled=Math.max(0,+scheduled||0);
+    var parts=[inPlanned,inUnplanned,outPlanned,outUnplanned].map(function(v){return Math.max(0,+v||0);});
+    var inOffice=parts[0]+parts[1], outOffice=parts[2]+parts[3];
+    var planned=parts[0]+parts[2], unplanned=parts[1]+parts[3];
+    var total=inOffice+outOffice;
+    function pct(n){return scheduled>0?n/scheduled*100:0;}
+    var totalPct=pct(total);
+    return {
+      scheduled:scheduled,inPlanned:parts[0],inUnplanned:parts[1],
+      outPlanned:parts[2],outUnplanned:parts[3],
+      inOffice:inOffice,outOffice:outOffice,planned:planned,unplanned:unplanned,
+      totalShrinkage:total,totalPct:totalPct,
+      inOfficePct:pct(inOffice),outOfficePct:pct(outOffice),
+      plannedPct:pct(planned),unplannedPct:pct(unplanned),
+      inPlannedPct:pct(parts[0]),inUnplannedPct:pct(parts[1]),
+      outPlannedPct:pct(parts[2]),outUnplannedPct:pct(parts[3]),
+      productive:Math.max(0,scheduled-total),
+      productivePct:Math.max(0,100-totalPct),
+      roster:rosterFor(Math.max(0,+productiveNeeded||0),totalPct)
+    };
+  }
   function erlangC(agents,traffic){
     /* Probability a call waits, Erlang C. Stable iterative Erlang B then convert. */
     if(agents<=traffic){return 1;}
@@ -724,22 +831,48 @@ Message me on LinkedIn</a>
     if(agents<=0){return 0;}
     return callsPerHour*ahtSec/3600/agents*100;
   }
-  window.__wfm={shrinkagePct:shrinkagePct,rosterFor:rosterFor,erlangC:erlangC,
+  window.__wfm={shrinkagePct:shrinkagePct,shrinkageBreakdown:shrinkageBreakdown,rosterFor:rosterFor,erlangC:erlangC,
     serviceLevel:serviceLevel,agentsNeeded:agentsNeeded,occupancyPct:occupancyPct};
 
   function bind(id){return document.getElementById(id);}
   function on(ids,fn){ids.forEach(function(id){var el=bind(id);if(el){el.addEventListener("input",fn);}});fn();}
 
-  /* Shrinkage */
-  on(["shSched","shProd"],function(){
-    var s=+bind("shSched").value,p=Math.min(+bind("shProd").value,s);
-    bind("shSchedOut").textContent=s;bind("shProdOut").textContent=p;
-    var pct=shrinkagePct(s,p);
-    bind("shResult").textContent=pct.toFixed(1)+"%";
-    bind("shPct").textContent=pct.toFixed(1)+"%";
-    bind("shMeter").style.width=Math.min(pct,100)+"%";
-    bind("shRoster").textContent=rosterFor(p,pct)+" agents";
+  /* Shrinkage: in-office / out-of-office × planned / unplanned */
+  var shIds=["shSched","shTarget","shInPlanned","shInUnplanned","shOutPlanned","shOutUnplanned"];
+  function shValue(id){
+    var num=bind(id+"Num"), range=bind(id);
+    var v=Math.max(0,+(num?num.value:range.value)||0);
+    return v;
+  }
+  function updateShrinkage(){
+    var target=shValue("shTarget");
+    var r=shrinkageBreakdown(shValue("shSched"),shValue("shInPlanned"),shValue("shInUnplanned"),
+                             shValue("shOutPlanned"),shValue("shOutUnplanned"),target);
+    bind("shResult").textContent=r.totalPct.toFixed(1)+"%";
+    bind("shPct").textContent=r.totalPct.toFixed(1)+"% ("+r.totalShrinkage+" agents)";
+    bind("shInPct").textContent=r.inOfficePct.toFixed(1)+"% ("+r.inOffice+")";
+    bind("shOutPct").textContent=r.outOfficePct.toFixed(1)+"% ("+r.outOffice+")";
+    bind("shPlannedPct").textContent=r.plannedPct.toFixed(1)+"% ("+r.planned+")";
+    bind("shUnplannedPct").textContent=r.unplannedPct.toFixed(1)+"% ("+r.unplanned+")";
+    bind("shProductive").textContent=r.productive+" agents";
+    bind("shRosterLabel").textContent="To get "+target+" productive, roster";
+    bind("shRoster").textContent=isFinite(r.roster)?r.roster+" agents":"—";
+    bind("shWarning").style.display=r.totalPct>=100?"block":"none";
+    bind("shSegInPlanned").style.width=Math.min(r.inPlannedPct,100)+"%";
+    bind("shSegInUnplanned").style.width=Math.min(r.inUnplannedPct,100)+"%";
+    bind("shSegOutPlanned").style.width=Math.min(r.outPlannedPct,100)+"%";
+    bind("shSegOutUnplanned").style.width=Math.min(r.outUnplannedPct,100)+"%";
+    bind("shSegProductive").style.width=r.productivePct+"%";
+  }
+  shIds.forEach(function(id){
+    var range=bind(id), num=bind(id+"Num");
+    if(range){range.addEventListener("input",function(){if(num){num.value=range.value;}updateShrinkage();});}
+    if(num){num.addEventListener("input",function(){
+      if(range){range.value=Math.min(Math.max(+num.value||0,+range.min),+range.max);}
+      updateShrinkage();
+    });}
   });
+  updateShrinkage();
   /* Erlang staffing */
   on(["erCalls","erAht","erSl"],function(){
     var calls=+bind("erCalls").value,aht=+bind("erAht").value,sl=+bind("erSl").value;
