@@ -539,10 +539,10 @@ Connect on LinkedIn</a>
 View GitHub</a>
 </div>
 <div class="metrics" aria-label="Career highlights">
-<div class="metric"><strong><span class="count" data-target="6">0</span> years</strong><span>Workforce management experience</span></div>
-<div class="metric"><strong><span class="count" data-target="98">0</span>%</strong><span>SLA compliance supported</span></div>
-<div class="metric"><strong><span class="count" data-target="15">0</span>%</strong><span>Productivity improvement</span></div>
-<div class="metric"><strong><span class="count" data-target="30">0</span>%</strong><span>Reduction in RTA violations</span></div>
+<div class="metric"><strong><span class="count" data-target="6">6</span> years</strong><span>Workforce management experience</span></div>
+<div class="metric"><strong><span class="count" data-target="98">98</span>%</strong><span>SLA compliance supported</span></div>
+<div class="metric"><strong><span class="count" data-target="15">15</span>%</strong><span>Productivity improvement</span></div>
+<div class="metric"><strong><span class="count" data-target="30">30</span>%</strong><span>Reduction in RTA violations</span></div>
 </div>
 </section>
 
@@ -748,7 +748,7 @@ View GitHub</a>
 <div class="field"><label for="cpShOutPlanned">🏠 Out-of-office planned %</label><span class="hint">Planned leaves, weekly off*, holidays</span><input type="number" id="cpShOutPlanned" value="8" min="0" max="60" step="0.5"></div>
 <div class="field"><label for="cpShOutUnplanned">🏠 Out-of-office unplanned %</label><span class="hint">Sick leave, absenteeism</span><input type="number" id="cpShOutUnplanned" value="4" min="0" max="60" step="0.5"></div>
 </div>
-<p class="cap-options-note">Do options hain: plan ko yahin web workbook mein dekho, ya latest Excel (.xlsx) file download karo.</p>
+<p class="cap-options-note">Two options: view the plan in the web workbook below, or download the latest Excel (.xlsx) file.</p>
 <div class="cap-actions">
 <button class="cap-btn" id="cpGenerate" type="button">🌐 View Web Version</button>
 <button class="cap-btn secondary" id="cpDownload" type="button">⬇️ Download .xlsx — Excel 2024</button>
@@ -1083,6 +1083,7 @@ Message me on LinkedIn</a>
       });
     },{threshold:0.4});
     counters.forEach(function(el){cio.observe(el);});
+    setTimeout(function(){counters.forEach(function(el){if(el.textContent==="0"){el.textContent=el.getAttribute("data-target");}});},3500);
   }else{
     revealEls.forEach(function(el){el.classList.add("visible");});
     counters.forEach(function(el){el.textContent=el.getAttribute("data-target");});
