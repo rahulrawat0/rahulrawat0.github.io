@@ -507,6 +507,17 @@ html{scroll-padding-top:84px}
   .open-badge{border-radius:18px;align-items:flex-start;line-height:1.45}
   .open-badge .dot{flex:none;margin-top:7px}
 }
+
+/* === Print / save-as-PDF for recruiters (23 Dec 2026) === */
+@media print{
+  :root{--bg:#fff;--panel:#fff;--text:#111;--muted:#333;--line:#ccc}
+  body{background:#fff!important;color:#111!important}
+  header,footer,.skip-link,#themeToggle,.actions,.tab-btns,#tools{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  section{page-break-inside:avoid;padding:14px 0!important}
+  a{color:#111!important;text-decoration:none}
+  .card,.otw,.fact{box-shadow:none!important;border:1px solid #ccc!important;background:#fff!important}
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -956,6 +967,7 @@ View GitHub</a>
 <a class="btn primary" href="https://www.linkedin.com/in/rahulrawatwfm/" target="_blank" rel="noopener" aria-label="Message Rahul Singh Rawat on LinkedIn">
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24V8.16zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34V8.16z"/></svg>
 Message me on LinkedIn</a>
+<button type="button" class="btn" id="printProfile" aria-label="Print or save this profile as PDF">Print / Save PDF</button>
 </div>
 </section>
 
@@ -995,6 +1007,8 @@ Message me on LinkedIn</a>
   toggle.addEventListener("click",function(){
     setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
   });
+  var printBtn=document.getElementById("printProfile");
+  if(printBtn){printBtn.addEventListener("click",function(){window.print();});}
 
   /* Tabs */
   var tabBtns=Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
