@@ -593,13 +593,13 @@ View GitHub</a>
 <span class="hint">Total agents rostered for the day / interval</span>
 <div class="field-pair">
 <input type="range" id="shSched" min="10" max="500" value="100" aria-label="Scheduled agents">
-<input type="number" id="shSchedNum" min="10" max="500" value="100" aria-label="Scheduled agents (number)">
+<input type="number" inputmode="decimal" id="shSchedNum" min="10" max="500" value="100" aria-label="Scheduled agents (number)">
 </div></div>
 <div class="field"><label for="shTarget">Productive agents needed</label>
 <span class="hint">Agents you actually need on the floor</span>
 <div class="field-pair">
 <input type="range" id="shTarget" min="1" max="500" value="80" aria-label="Productive agents needed">
-<input type="number" id="shTargetNum" min="1" max="500" value="80" aria-label="Productive agents needed (number)">
+<input type="number" inputmode="decimal" id="shTargetNum" min="1" max="500" value="80" aria-label="Productive agents needed (number)">
 </div></div>
 </div>
 <div class="shrink-groups">
@@ -610,13 +610,13 @@ View GitHub</a>
 <span class="hint">Training, coaching, meetings, breaks</span>
 <div class="field-pair">
 <input type="range" id="shInPlanned" min="0" max="100" value="5" aria-label="Planned — in-office">
-<input type="number" id="shInPlannedNum" min="0" max="500" value="5" aria-label="Planned — in-office (number)">
+<input type="number" inputmode="decimal" id="shInPlannedNum" min="0" max="500" value="5" aria-label="Planned — in-office (number)">
 </div></div>
 <div class="field"><label for="shInUnplanned">Unplanned — in-office</label>
 <span class="hint">System downtime, late login, early logout</span>
 <div class="field-pair">
 <input type="range" id="shInUnplanned" min="0" max="100" value="3" aria-label="Unplanned — in-office">
-<input type="number" id="shInUnplannedNum" min="0" max="500" value="3" aria-label="Unplanned — in-office (number)">
+<input type="number" inputmode="decimal" id="shInUnplannedNum" min="0" max="500" value="3" aria-label="Unplanned — in-office (number)">
 </div></div>
 </div>
 <div class="shrink-group">
@@ -626,18 +626,18 @@ View GitHub</a>
 <span class="hint">Planned leaves, weekly off, holidays</span>
 <div class="field-pair">
 <input type="range" id="shOutPlanned" min="0" max="100" value="8" aria-label="Planned — out-of-office">
-<input type="number" id="shOutPlannedNum" min="0" max="500" value="8" aria-label="Planned — out-of-office (number)">
+<input type="number" inputmode="decimal" id="shOutPlannedNum" min="0" max="500" value="8" aria-label="Planned — out-of-office (number)">
 </div></div>
 <div class="field"><label for="shOutUnplanned">Unplanned — out-of-office</label>
 <span class="hint">Unplanned / sick leave, absenteeism</span>
 <div class="field-pair">
 <input type="range" id="shOutUnplanned" min="0" max="100" value="4" aria-label="Unplanned — out-of-office">
-<input type="number" id="shOutUnplannedNum" min="0" max="500" value="4" aria-label="Unplanned — out-of-office (number)">
+<input type="number" inputmode="decimal" id="shOutUnplannedNum" min="0" max="500" value="4" aria-label="Unplanned — out-of-office (number)">
 </div></div>
 </div>
 </div>
 <div class="tool-result">
-<div class="big" id="shResult">20.0%</div>
+<div class="big" id="shResult" aria-live="polite" aria-atomic="true">20.0%</div>
 <div class="stack-bar" role="img" aria-label="Shrinkage breakdown bar: in-office planned, in-office unplanned, out-of-office planned, out-of-office unplanned, and productive remainder">
 <i class="seg-in-planned" id="shSegInPlanned"></i><i class="seg-in-unplanned" id="shSegInUnplanned"></i><i class="seg-out-planned" id="shSegOutPlanned"></i><i class="seg-out-unplanned" id="shSegOutUnplanned"></i><i class="seg-productive" id="shSegProductive"></i>
 </div>
@@ -671,7 +671,7 @@ View GitHub</a>
 <div class="field"><label>Target: % answered in 20s <output id="erSlOut">80%</output></label>
 <input type="range" id="erSl" min="50" max="99" value="80" aria-label="Target service level percent"></div>
 <div class="tool-result">
-<div class="big" id="erResult">— agents</div>
+<div class="big" id="erResult" aria-live="polite" aria-atomic="true">— agents</div>
 <div class="row"><span>Traffic intensity</span><strong id="erTraffic">— Erlangs</strong></div>
 <div class="row"><span>Expected occupancy</span><strong id="erOcc">—</strong></div>
 <div class="row"><span>With 20% shrinkage, roster</span><strong id="erRoster">—</strong></div>
@@ -688,7 +688,7 @@ View GitHub</a>
 <div class="field"><label>AHT (seconds) <output id="ocAhtOut">300</output></label>
 <input type="range" id="ocAht" min="60" max="900" step="10" value="300" aria-label="Average handle time in seconds"></div>
 <div class="tool-result">
-<div class="big" id="ocResult">60.0%</div>
+<div class="big" id="ocResult" aria-live="polite" aria-atomic="true">60.0%</div>
 <div class="meter"><i id="ocMeter"></i></div>
 <div class="row"><span>Occupancy</span><strong id="ocPct">60.0%</strong></div>
 <div class="row"><span>Verdict</span><strong id="ocVerdict">Healthy zone ✅</strong></div>
@@ -701,14 +701,14 @@ View GitHub</a>
 <h3>📈 Forecasting Tool</h3>
 <div class="formula">Next week = linear trend of last 4 weeks (least-squares). Estimate only — seasonality/events not included.</div>
 <div class="fc-inputs">
-<div class="field"><label>Week 1 volume</label><input type="number" id="fcW1" value="8200" min="0" aria-label="Week 1 volume"></div>
-<div class="field"><label>Week 2 volume</label><input type="number" id="fcW2" value="8600" min="0" aria-label="Week 2 volume"></div>
-<div class="field"><label>Week 3 volume</label><input type="number" id="fcW3" value="9100" min="0" aria-label="Week 3 volume"></div>
-<div class="field"><label>Week 4 volume</label><input type="number" id="fcW4" value="9600" min="0" aria-label="Week 4 volume"></div>
+<div class="field"><label>Week 1 volume</label><input type="number" inputmode="decimal" id="fcW1" value="8200" min="0" aria-label="Week 1 volume"></div>
+<div class="field"><label>Week 2 volume</label><input type="number" inputmode="decimal" id="fcW2" value="8600" min="0" aria-label="Week 2 volume"></div>
+<div class="field"><label>Week 3 volume</label><input type="number" inputmode="decimal" id="fcW3" value="9100" min="0" aria-label="Week 3 volume"></div>
+<div class="field"><label>Week 4 volume</label><input type="number" inputmode="decimal" id="fcW4" value="9600" min="0" aria-label="Week 4 volume"></div>
 </div>
 <svg id="fcChart" viewBox="0 0 320 130" width="100%" height="130" role="img" aria-label="Bar chart of last 4 weeks volume and next week forecast"></svg>
 <div class="tool-result">
-<div class="big" id="fcResult">—</div>
+<div class="big" id="fcResult" aria-live="polite" aria-atomic="true">—</div>
 <div class="row"><span>Next week forecast</span><strong id="fcNext">—</strong></div>
 <div class="row"><span>4-week average</span><strong id="fcAvg">—</strong></div>
 <div class="row"><span>Weekly trend</span><strong id="fcTrend">—</strong></div>
@@ -729,7 +729,7 @@ View GitHub</a>
 <tbody id="scTable"></tbody>
 </table></div>
 <div class="tool-result">
-<div class="big" id="scResult">—</div>
+<div class="big" id="scResult" aria-live="polite" aria-atomic="true">—</div>
 <div class="row"><span>Total roster strength</span><strong id="scTotal">—</strong></div>
 <div class="row"><span>Per day on roster</span><strong id="scPerDay">—</strong></div>
 </div>
@@ -741,24 +741,24 @@ View GitHub</a>
 <h3>📋 Capacity Plan Generator — full plan in one click</h3>
 <div class="formula">Method: 30-min interval demand curve → Erlang C agents per interval for your service-level target (occupancy cap applied) → shrinkage added → weekly-off cover for total headcount. Estimate for planning/showcase — validate against your real arrival pattern before rostering.</div>
 <div class="cap-inputs">
-<div class="field"><label for="cpVolume">Forecast volume / day</label><input type="number" id="cpVolume" value="2400" min="10" max="100000" step="10"></div>
-<div class="field"><label for="cpAht">AHT (seconds)</label><input type="number" id="cpAht" value="300" min="30" max="1800" step="10"></div>
-<div class="field"><label for="cpStart">Operations start (hour, 0–23)</label><input type="number" id="cpStart" value="8" min="0" max="23" step="1"></div>
-<div class="field"><label for="cpHours">Hours of operation / day</label><input type="number" id="cpHours" value="12" min="1" max="24" step="1"></div>
-<div class="field"><label for="cpSl">Target service level %</label><input type="number" id="cpSl" value="80" min="50" max="99" step="1"></div>
-<div class="field"><label for="cpAnswer">Answer time (seconds)</label><input type="number" id="cpAnswer" value="20" min="5" max="300" step="5"></div>
-<div class="field"><label for="cpOcc">Occupancy target % (cap)</label><input type="number" id="cpOcc" value="85" min="50" max="100" step="1"></div>
-<div class="field"><label for="cpShift">Shift length (hours)</label><input type="number" id="cpShift" value="9" min="4" max="12" step="0.5"></div>
-<div class="field"><label for="cpOpDays">Operation days / week</label><input type="number" id="cpOpDays" value="7" min="1" max="7" step="1"></div>
-<div class="field"><label for="cpWorkDays">Agent working days / week</label><input type="number" id="cpWorkDays" value="5" min="1" max="7" step="1"></div>
+<div class="field"><label for="cpVolume">Forecast volume / day</label><input type="number" inputmode="decimal" id="cpVolume" value="2400" min="10" max="100000" step="10"></div>
+<div class="field"><label for="cpAht">AHT (seconds)</label><input type="number" inputmode="decimal" id="cpAht" value="300" min="30" max="1800" step="10"></div>
+<div class="field"><label for="cpStart">Operations start (hour, 0–23)</label><input type="number" inputmode="decimal" id="cpStart" value="8" min="0" max="23" step="1"></div>
+<div class="field"><label for="cpHours">Hours of operation / day</label><input type="number" inputmode="decimal" id="cpHours" value="12" min="1" max="24" step="1"></div>
+<div class="field"><label for="cpSl">Target service level %</label><input type="number" inputmode="decimal" id="cpSl" value="80" min="50" max="99" step="1"></div>
+<div class="field"><label for="cpAnswer">Answer time (seconds)</label><input type="number" inputmode="decimal" id="cpAnswer" value="20" min="5" max="300" step="5"></div>
+<div class="field"><label for="cpOcc">Occupancy target % (cap)</label><input type="number" inputmode="decimal" id="cpOcc" value="85" min="50" max="100" step="1"></div>
+<div class="field"><label for="cpShift">Shift length (hours)</label><input type="number" inputmode="decimal" id="cpShift" value="9" min="4" max="12" step="0.5"></div>
+<div class="field"><label for="cpOpDays">Operation days / week</label><input type="number" inputmode="decimal" id="cpOpDays" value="7" min="1" max="7" step="1"></div>
+<div class="field"><label for="cpWorkDays">Agent working days / week</label><input type="number" inputmode="decimal" id="cpWorkDays" value="5" min="1" max="7" step="1"></div>
 </div>
 <div class="cap-shrink">
 <h4>Shrinkage % — planned vs unplanned</h4>
 <p>Same breakdown as the shrinkage calculator above. Total shrinkage is added on top of required agents.</p>
-<div class="field"><label for="cpShInPlanned">🏢 In-office planned %</label><span class="hint">Training, coaching, meetings, breaks</span><input type="number" id="cpShInPlanned" value="5" min="0" max="60" step="0.5"></div>
-<div class="field"><label for="cpShInUnplanned">🏢 In-office unplanned %</label><span class="hint">Downtime, late login, early logout</span><input type="number" id="cpShInUnplanned" value="3" min="0" max="60" step="0.5"></div>
-<div class="field"><label for="cpShOutPlanned">🏠 Out-of-office planned %</label><span class="hint">Planned leaves, weekly off*, holidays</span><input type="number" id="cpShOutPlanned" value="8" min="0" max="60" step="0.5"></div>
-<div class="field"><label for="cpShOutUnplanned">🏠 Out-of-office unplanned %</label><span class="hint">Sick leave, absenteeism</span><input type="number" id="cpShOutUnplanned" value="4" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShInPlanned">🏢 In-office planned %</label><span class="hint">Training, coaching, meetings, breaks</span><input type="number" inputmode="decimal" id="cpShInPlanned" value="5" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShInUnplanned">🏢 In-office unplanned %</label><span class="hint">Downtime, late login, early logout</span><input type="number" inputmode="decimal" id="cpShInUnplanned" value="3" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShOutPlanned">🏠 Out-of-office planned %</label><span class="hint">Planned leaves, weekly off*, holidays</span><input type="number" inputmode="decimal" id="cpShOutPlanned" value="8" min="0" max="60" step="0.5"></div>
+<div class="field"><label for="cpShOutUnplanned">🏠 Out-of-office unplanned %</label><span class="hint">Sick leave, absenteeism</span><input type="number" inputmode="decimal" id="cpShOutUnplanned" value="4" min="0" max="60" step="0.5"></div>
 </div>
 <p class="cap-options-note">Two options: view the plan in the web workbook below, or download the latest Excel (.xlsx) file.</p>
 <div class="cap-actions">
