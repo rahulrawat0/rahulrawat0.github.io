@@ -779,19 +779,19 @@ View GitHub</a>
 <div class="workbook" id="cpWorkbook" aria-label="Capacity plan web workbook with Summary, Interval Plan, Weekly Plan and Assumptions sheets">
 <div class="workbook-bar"><strong>📗 Capacity-Plan.xlsx — Web Version</strong><span>Summary • Interval Plan • Weekly Plan • Assumptions</span></div>
 <div class="formula-bar" aria-label="Selected cell and formula"><span class="addr" id="cpCellAddr">B8</span><span class="fx" id="cpFormulaBar">=ROUNDUP(B7/(1-Assumptions!$B$14/100),0)</span></div>
-<div class="sheet-panel active" id="cpSheetSummary" role="tabpanel" aria-label="Summary sheet">
+<div class="sheet-panel active" id="cpSheetSummary" role="tabpanel" aria-labelledby="cpTabSummary" tabindex="0">
 <div class="sheet-scroll"><table class="sheet-table" style="min-width:700px" aria-label="Capacity plan summary sheet">
 <tbody id="cpSummaryBody"></tbody>
 </table></div>
 </div>
-<div class="sheet-panel" id="cpSheetInterval" role="tabpanel" aria-label="Interval Plan sheet" hidden>
+<div class="sheet-panel" id="cpSheetInterval" role="tabpanel" aria-labelledby="cpTabInterval" tabindex="0" hidden>
 <div class="sheet-scroll"><table class="sheet-table" style="min-width:920px" aria-label="Interval-wise capacity plan sheet">
 <thead><tr class="sheet-title"><td>1</td><td colspan="8">Interval Plan — 30-minute staffing requirement</td></tr><tr><th>2</th><th>Interval</th><th>Volume</th><th>% of day</th><th>Calls / hour</th><th>Traffic (Erlangs)</th><th>Required agents</th><th>Scheduled (with shrinkage)</th><th>Occupancy %</th></tr></thead>
 <tbody id="cpIntervalBody"></tbody>
 <tfoot id="cpIntervalFoot"></tfoot>
 </table></div>
 </div>
-<div class="sheet-panel" id="cpSheetWeekly" role="tabpanel" aria-label="Weekly Plan sheet" hidden>
+<div class="sheet-panel" id="cpSheetWeekly" role="tabpanel" aria-labelledby="cpTabWeekly" tabindex="0" hidden>
 <div class="sheet-scroll"><table class="sheet-table" style="min-width:700px" aria-label="Weekly capacity plan sheet">
 <thead><tr class="sheet-title"><td>1</td><td colspan="5">Weekly Plan — volume pattern &amp; peak staffing</td></tr><tr><th>2</th><th>Day</th><th>Pattern factor</th><th>Volume</th><th>Peak required agents</th><th>Peak scheduled (with shrinkage)</th></tr></thead>
 <tbody id="cpWeeklyBody"></tbody>
@@ -799,17 +799,17 @@ View GitHub</a>
 </table></div>
 <p class="sheet-footnote">Weekly pattern assumption: Mon busiest, weekend lighter (Mon 1.08× … Sun 0.62× of a typical day). *Weekly-off cover is also applied separately in total headcount — if your out-of-office planned % already includes weekly offs, lower it to avoid double-counting.</p>
 </div>
-<div class="sheet-panel" id="cpSheetAssumptions" role="tabpanel" aria-label="Assumptions sheet" hidden>
+<div class="sheet-panel" id="cpSheetAssumptions" role="tabpanel" aria-labelledby="cpTabAssumptions" tabindex="0" hidden>
 <div class="sheet-scroll"><table class="sheet-table" style="min-width:760px" aria-label="Capacity plan assumptions sheet">
 <tbody id="cpAssumpBody"></tbody>
 </table></div>
 <p class="sheet-footnote">Yellow cells editable hain — yahan value badlo, Summary, Interval Plan aur Weekly Plan ke numbers turant recalculate ho jayenge, bilkul Excel formulas ki tarah.</p>
 </div>
 <div class="sheet-tabs" role="tablist" aria-label="Capacity plan sheets">
-<button class="sheet-tab active" type="button" role="tab" aria-selected="true" data-cp-sheet="cpSheetSummary">Summary</button>
-<button class="sheet-tab" type="button" role="tab" aria-selected="false" data-cp-sheet="cpSheetInterval">Interval Plan</button>
-<button class="sheet-tab" type="button" role="tab" aria-selected="false" data-cp-sheet="cpSheetWeekly">Weekly Plan</button>
-<button class="sheet-tab" type="button" role="tab" aria-selected="false" data-cp-sheet="cpSheetAssumptions">Assumptions</button>
+<button class="sheet-tab active" type="button" role="tab" id="cpTabSummary" aria-controls="cpSheetSummary" aria-selected="true" tabindex="0" data-cp-sheet="cpSheetSummary">Summary</button>
+<button class="sheet-tab" type="button" role="tab" id="cpTabInterval" aria-controls="cpSheetInterval" aria-selected="false" tabindex="-1" data-cp-sheet="cpSheetInterval">Interval Plan</button>
+<button class="sheet-tab" type="button" role="tab" id="cpTabWeekly" aria-controls="cpSheetWeekly" aria-selected="false" tabindex="-1" data-cp-sheet="cpSheetWeekly">Weekly Plan</button>
+<button class="sheet-tab" type="button" role="tab" id="cpTabAssumptions" aria-controls="cpSheetAssumptions" aria-selected="false" tabindex="-1" data-cp-sheet="cpSheetAssumptions">Assumptions</button>
 </div>
 </div>
 </article>
@@ -848,13 +848,13 @@ View GitHub</a>
 <h2>Profile</h2>
 <p class="section-intro">Experience, skills, projects and education — tap a tab to explore.</p>
 <div class="tabbar" role="tablist" aria-label="Profile tabs">
-<button class="tab-btn" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="true" type="button">Experience</button>
-<button class="tab-btn" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" type="button">Skills</button>
-<button class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" type="button">Projects</button>
-<button class="tab-btn" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" type="button">Education</button>
+<button class="tab-btn" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="true" tabindex="0" type="button">Experience</button>
+<button class="tab-btn" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1" type="button">Skills</button>
+<button class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" type="button">Projects</button>
+<button class="tab-btn" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1" type="button">Education</button>
 </div>
 
-<div class="tab-panel active" role="tabpanel" id="panel-experience" aria-labelledby="tab-experience">
+<div class="tab-panel active" role="tabpanel" id="panel-experience" aria-labelledby="tab-experience" tabindex="0">
 <div class="timeline">
 <article class="card role">
 <div><div class="date">Jan 2024 — Present</div><div class="company">Teknowledge • Gurugram</div></div>
@@ -886,7 +886,7 @@ View GitHub</a>
 </div>
 </div>
 
-<div class="tab-panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills">
+<div class="tab-panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" tabindex="0">
 <div class="skill-grid">
 <div class="skill"><div class="skill-head"><span>Verint (WFM &amp; Scheduling)</span><span class="level">Daily Use</span></div><div class="bar"><i data-width="92"></i></div></div>
 <div class="skill"><div class="skill-head"><span>Monet (Capacity Planning)</span><span class="level">Daily Use</span></div><div class="bar"><i data-width="90"></i></div></div>
@@ -900,7 +900,7 @@ View GitHub</a>
 </div>
 </div>
 
-<div class="tab-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+<div class="tab-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" tabindex="0">
 <p class="section-intro">Open-source tools I build and maintain on GitHub — practical utilities for gamers and PC users.</p>
 <div class="grid">
 <a class="card project" href="https://github.com/rahulrawat0/fps-boost-launcher" target="_blank" rel="noopener">
@@ -936,7 +936,7 @@ View GitHub</a>
 </div>
 </div>
 
-<div class="tab-panel" role="tabpanel" id="panel-education" aria-labelledby="tab-education">
+<div class="tab-panel" role="tabpanel" id="panel-education" aria-labelledby="tab-education" tabindex="0">
 <div class="two">
 <article class="card"><h3>Education</h3><ul class="list">
 <li><strong>MBA</strong> — Institute of Management Technology (IMT), 2022–2024</li>
@@ -1014,11 +1014,26 @@ Message me on LinkedIn</a>
 
   /* Tabs */
   var tabBtns=Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  /* ARIA tabs keyboard pattern: Arrow keys move + activate, Home/End jump.
+     Roving tabindex keeps only the selected tab in the tab order. */
+  function tabKeyboard(tabs,activate){
+    tabs.forEach(function(tab,i){
+      tab.addEventListener("keydown",function(e){
+        var next=null;
+        if(e.key==="ArrowRight"){next=tabs[(i+1)%tabs.length];}
+        else if(e.key==="ArrowLeft"){next=tabs[(i-1+tabs.length)%tabs.length];}
+        else if(e.key==="Home"){next=tabs[0];}
+        else if(e.key==="End"){next=tabs[tabs.length-1];}
+        if(next){e.preventDefault();activate(next);next.focus();}
+      });
+    });
+  }
   function activateTab(btn){
     tabBtns.forEach(function(b){
       var panel=document.getElementById(b.getAttribute("aria-controls"));
       var selected=(b===btn);
       b.setAttribute("aria-selected",selected?"true":"false");
+      b.setAttribute("tabindex",selected?"0":"-1");
       if(panel){panel.classList.toggle("active",selected);}
     });
     if(btn.id==="tab-skills"){animateBars();}
@@ -1026,6 +1041,7 @@ Message me on LinkedIn</a>
   tabBtns.forEach(function(btn){
     btn.addEventListener("click",function(){activateTab(btn);});
   });
+  tabKeyboard(tabBtns,activateTab);
 
   /* Skill bars */
   var barsAnimated=false;
@@ -1801,6 +1817,7 @@ Message me on LinkedIn</a>
       var active=tab.getAttribute("data-cp-sheet")===panelId;
       tab.classList.toggle("active",active);
       tab.setAttribute("aria-selected",active?"true":"false");
+      tab.setAttribute("tabindex",active?"0":"-1");
     });
     document.querySelectorAll(".sheet-panel").forEach(function(panel){
       var active=panel.id===panelId;
@@ -1863,9 +1880,11 @@ Message me on LinkedIn</a>
     });
   }
   function setupCpWorkbook(){
-    document.querySelectorAll(".sheet-tab").forEach(function(tab){
+    var sheetTabs=Array.prototype.slice.call(document.querySelectorAll(".sheet-tab"));
+    sheetTabs.forEach(function(tab){
       tab.addEventListener("click",function(){cpActivateSheet(tab.getAttribute("data-cp-sheet"));});
     });
+    tabKeyboard(sheetTabs,function(tab){cpActivateSheet(tab.getAttribute("data-cp-sheet"));});
     var wb=bind("cpWorkbook");
     if(wb){
       wb.addEventListener("click",function(e){
