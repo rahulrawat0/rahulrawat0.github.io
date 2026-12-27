@@ -221,6 +221,8 @@ main,footer{position:relative;z-index:1}
 .tool-result .big{font-size:2rem;font-weight:900;line-height:1.05;color:var(--accent)}
 .tool-result .row{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted)}
 .tool-result .row strong{color:var(--text)}
+.copy-btn{justify-self:start;cursor:pointer;margin-top:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--panel);color:var(--text);font:inherit;font-size:.88rem;font-weight:700}
+.copy-btn:hover{border-color:var(--accent2)}
 .meter{height:12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
 .meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .35s ease;
   background:linear-gradient(92deg,var(--accent3),var(--accent),var(--accent2))}
@@ -658,6 +660,7 @@ View GitHub</a>
 <div class="row"><span id="shRosterLabel">To get 80 productive, roster</span><strong id="shRoster">100 agents</strong></div>
 </div>
 <div class="shrink-warning" id="shWarning">⚠️ Shrinkage is 100% or more — no productive agents left. Reduce the shrinkage inputs.</div>
+<button type="button" class="copy-btn" data-copy-result aria-label="Copy shrinkage calculator summary">📋 Copy summary</button>
 </div>
 </article>
 
@@ -675,6 +678,7 @@ View GitHub</a>
 <div class="row"><span>Traffic intensity</span><strong id="erTraffic">— Erlangs</strong></div>
 <div class="row"><span>Expected occupancy</span><strong id="erOcc">—</strong></div>
 <div class="row"><span>With 20% shrinkage, roster</span><strong id="erRoster">—</strong></div>
+<button type="button" class="copy-btn" data-copy-result aria-label="Copy staffing calculator summary">📋 Copy summary</button>
 </div>
 </article>
 
@@ -692,6 +696,7 @@ View GitHub</a>
 <div class="meter"><i id="ocMeter"></i></div>
 <div class="row"><span>Occupancy</span><strong id="ocPct">60.0%</strong></div>
 <div class="row"><span>Verdict</span><strong id="ocVerdict">Healthy zone ✅</strong></div>
+<button type="button" class="copy-btn" data-copy-result aria-label="Copy occupancy calculator summary">📋 Copy summary</button>
 </div>
 </article>
 </div>
@@ -712,6 +717,7 @@ View GitHub</a>
 <div class="row"><span>Next week forecast</span><strong id="fcNext">—</strong></div>
 <div class="row"><span>4-week average</span><strong id="fcAvg">—</strong></div>
 <div class="row"><span>Weekly trend</span><strong id="fcTrend">—</strong></div>
+<button type="button" class="copy-btn" data-copy-result aria-label="Copy forecast calculator summary">📋 Copy summary</button>
 </div>
 </article>
 
@@ -732,6 +738,7 @@ View GitHub</a>
 <div class="big" id="scResult" aria-live="polite" aria-atomic="true">—</div>
 <div class="row"><span>Total roster strength</span><strong id="scTotal">—</strong></div>
 <div class="row"><span>Per day on roster</span><strong id="scPerDay">—</strong></div>
+<button type="button" class="copy-btn" data-copy-result aria-label="Copy scheduling calculator summary">📋 Copy summary</button>
 </div>
 </article>
 </div>
@@ -1279,6 +1286,28 @@ Message me on LinkedIn</a>
       occ>=90?"Very hot — burnout risk 🟠":
       occ>=75?"Busy but sustainable 🟡":
       occ>=55?"Healthy zone ✅":"Under-utilised 🔵";
+  });
+
+  /* Copy summary: copies the calculator heading + result rows as plain text */
+  document.querySelectorAll("[data-copy-result]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".tool"), result=btn.closest(".tool-result");
+      var title=card?card.querySelector("h3").textContent.trim():"WFM calculator";
+      var lines=[title];
+      result.querySelectorAll(".big,.row").forEach(function(el){
+        lines.push(el.textContent.replace(/\s+/g," ").trim());
+      });
+      var text=lines.join("\n"), original=btn.textContent;
+      function done(ok){btn.textContent=ok?"✅ Copied":"Copy failed — select manually";
+        setTimeout(function(){btn.textContent=original;},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+      }else{
+        var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+        ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+        document.body.removeChild(ta);done(ok);
+      }
+    });
   });
 
   /* Forecasting: least-squares linear trend */
