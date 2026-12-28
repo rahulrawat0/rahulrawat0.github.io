@@ -779,6 +779,7 @@ View GitHub</a>
 <div class="cap-card"><strong id="cpFte">—</strong><span>Required FTE (hours-based)</span></div>
 <div class="cap-card"><strong id="cpHeadcount">—</strong><span>Total headcount (weekly-off cover)</span></div>
 </div>
+<button type="button" class="copy-btn" data-copy-result data-copy-capacity aria-label="Copy capacity plan summary">📋 Copy summary</button>
 <div>
 <h4 style="margin:0 0 8px">Interval demand curve — required agents per 30 minutes</h4>
 <svg id="cpChart" viewBox="0 0 720 220" width="100%" height="220" role="img" aria-label="Bar chart of required agents per 30 minute interval, peak interval highlighted"></svg>
@@ -1294,9 +1295,23 @@ Message me on LinkedIn</a>
       var card=btn.closest(".tool"), result=btn.closest(".tool-result");
       var title=card?card.querySelector("h3").textContent.trim():"WFM calculator";
       var lines=[title];
-      result.querySelectorAll(".big,.row").forEach(function(el){
-        lines.push(el.textContent.replace(/\s+/g," ").trim());
-      });
+      if(btn.hasAttribute("data-copy-capacity")&&card){
+        /* Capacity plan: copy the inputs used + the four summary cards */
+        ["cpVolume","cpAht","cpSl","cpAnswer","cpOcc"].forEach(function(id){
+          var input=document.getElementById(id);
+          var label=input?card.querySelector('label[for="'+id+'"]'):null;
+          if(input&&label){lines.push(label.textContent.trim()+": "+input.value);}
+        });
+        card.querySelectorAll(".cap-card").forEach(function(el){
+          var value=el.querySelector("strong"), name=el.querySelector("span");
+          if(value&&name){lines.push(name.textContent.trim()+": "+value.textContent.trim());}
+        });
+        lines.push("Source: rahulrawat0.github.io — Capacity Plan Generator (estimate; validate against your real arrival pattern)");
+      }else if(result){
+        result.querySelectorAll(".big,.row").forEach(function(el){
+          lines.push(el.textContent.replace(/\s+/g," ").trim());
+        });
+      }
       var text=lines.join("\n"), original=btn.textContent;
       function done(ok){btn.textContent=ok?"✅ Copied":"Copy failed — select manually";
         setTimeout(function(){btn.textContent=original;},2000);}
