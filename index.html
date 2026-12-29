@@ -1308,6 +1308,11 @@ Message me on LinkedIn</a>
         });
         lines.push("Source: rahulrawat0.github.io — Capacity Plan Generator (estimate; validate against your real arrival pattern)");
       }else if(result){
+        if(card){card.querySelectorAll("input").forEach(function(input){
+          if(/Num$/.test(input.id)){return;}
+          var label=input.getAttribute("aria-label");
+          if(label){lines.push(label+": "+input.value);}
+        });}
         result.querySelectorAll(".big,.row").forEach(function(el){
           lines.push(el.textContent.replace(/\s+/g," ").trim());
         });
