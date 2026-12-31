@@ -994,7 +994,7 @@ Message me on LinkedIn</a>
 
 <footer>
 <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
-<span>© 2026 Rahul Singh Rawat • Workforce Management Analyst • New Delhi, India</span>
+<span>© <span id="copyrightYear">2026</span> Rahul Singh Rawat • Workforce Management Analyst • New Delhi, India</span>
 <span><a href="https://www.linkedin.com/in/rahulrawatwfm/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;•&nbsp; <a href="https://github.com/rahulrawat0" target="_blank" rel="noopener">GitHub</a></span>
 </div>
 </footer>
@@ -1017,6 +1017,8 @@ Message me on LinkedIn</a>
   toggle.addEventListener("click",function(){
     setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
   });
+  var copyrightYear=document.getElementById("copyrightYear");
+  if(copyrightYear){copyrightYear.textContent=new Date().getFullYear();}
   var printBtn=document.getElementById("printProfile");
   if(printBtn){printBtn.addEventListener("click",function(){window.print();});}
 
