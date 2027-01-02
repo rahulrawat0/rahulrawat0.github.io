@@ -1830,13 +1830,30 @@ Message me on LinkedIn</a>
   var cpIds=["cpVolume","cpAht","cpStart","cpHours","cpSl","cpAnswer","cpOcc","cpShift","cpOpDays","cpWorkDays",
              "cpShInPlanned","cpShInUnplanned","cpShOutPlanned","cpShOutUnplanned"];
   var currentPlan=null;
+  /* Declared input ranges (match the HTML min/max and the Assumptions sheet).
+     Calculations always use clamped values; the field itself is corrected on
+     change/blur so typing is never fought mid-edit. */
+  var CP_RANGES={cpVolume:[10,100000],cpAht:[30,1800],cpStart:[0,23],cpHours:[1,24],
+    cpSl:[50,99],cpAnswer:[5,300],cpOcc:[50,100],cpShift:[4,12],cpOpDays:[1,7],cpWorkDays:[1,7],
+    cpShInPlanned:[0,60],cpShInUnplanned:[0,60],cpShOutPlanned:[0,60],cpShOutUnplanned:[0,60]};
+  function cpClamped(id){
+    var el=bind(id),range=CP_RANGES[id],v=el?+el.value:NaN;
+    if(!isFinite(v)){v=range[0];}
+    return Math.min(range[1],Math.max(range[0],v));
+  }
+  function cpCorrectField(id){
+    var el=bind(id);if(!el){return false;}
+    var v=cpClamped(id);
+    if(+el.value!==v){el.value=v;return true;}
+    return false;
+  }
   function readCapacityInputs(){
-    return {volume:+bind("cpVolume").value,aht:+bind("cpAht").value,startHour:+bind("cpStart").value,
-      hours:+bind("cpHours").value,sl:+bind("cpSl").value,answer:+bind("cpAnswer").value,
-      occTarget:+bind("cpOcc").value,shift:+bind("cpShift").value,opDays:+bind("cpOpDays").value,
-      workDays:+bind("cpWorkDays").value,shInPlanned:+bind("cpShInPlanned").value,
-      shInUnplanned:+bind("cpShInUnplanned").value,shOutPlanned:+bind("cpShOutPlanned").value,
-      shOutUnplanned:+bind("cpShOutUnplanned").value};
+    return {volume:cpClamped("cpVolume"),aht:cpClamped("cpAht"),startHour:cpClamped("cpStart"),
+      hours:cpClamped("cpHours"),sl:cpClamped("cpSl"),answer:cpClamped("cpAnswer"),
+      occTarget:cpClamped("cpOcc"),shift:cpClamped("cpShift"),opDays:cpClamped("cpOpDays"),
+      workDays:cpClamped("cpWorkDays"),shInPlanned:cpClamped("cpShInPlanned"),
+      shInUnplanned:cpClamped("cpShInUnplanned"),shOutPlanned:cpClamped("cpShOutPlanned"),
+      shOutUnplanned:cpClamped("cpShOutUnplanned")};
   }
   /* ---------- Capacity Plan web workbook (Excel-style sheets) ---------- */
   var CP_ASSUMPTIONS=[
@@ -1924,6 +1941,12 @@ Message me on LinkedIn</a>
         if(top){top.value=input.value;}
         renderCapacityPlan(false,true);
       });
+      input.addEventListener("change",function(){
+        var targetId=input.getAttribute("data-cp-target");
+        var top2=bind(targetId);
+        if(top2){top2.value=input.value;cpCorrectField(targetId);input.value=top2.value;}
+        renderCapacityPlan(false,true);
+      });
       input.addEventListener("focus",function(){
         var cell=input.parentNode;
         cpSetFormulaBar(cell.getAttribute("data-address"),input.value);
@@ -1997,14 +2020,25 @@ Message me on LinkedIn</a>
     }else{
       renderCpAssumptionsSheet(plan);
     }
-    if(announce){
+    if(plan.inputs.shrinkPct>=100){
+      bind("cpStatus").textContent="⚠️ Total shrinkage is "+plan.inputs.shrinkPct.toFixed(1)+
+        "% — at 100% or more no agents are left to schedule, so scheduled/headcount figures are not usable. Reduce the shrinkage inputs.";
+    }else if(announce){
       bind("cpStatus").textContent="✅ Web version ready — peak "+plan.peak.required+" agents at "+plan.peak.label+
         ", total headcount "+plan.headcount+".";
     }
     return plan;
   }
   if(bind("cpGenerate")){
-    cpIds.forEach(function(id){var el=bind(id);if(el){el.addEventListener("input",function(){renderCapacityPlan(false);});}});
+    cpIds.forEach(function(id){var el=bind(id);if(el){
+      el.addEventListener("input",function(){renderCapacityPlan(false);});
+      el.addEventListener("change",function(){
+        if(cpCorrectField(id)){
+          bind("cpStatus").textContent="ℹ️ Input adjusted to its allowed range ("+CP_RANGES[id][0]+"–"+CP_RANGES[id][1]+").";
+        }
+        renderCapacityPlan(false);
+      });
+    }});
     setupCpWorkbook();
     bind("cpGenerate").addEventListener("click",function(){
       renderCapacityPlan(true);
